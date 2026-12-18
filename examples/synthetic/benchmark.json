@@ -1,0 +1,57 @@
+{
+  "population": "SYNTHETIC",
+  "commit": "7ca1f1f",
+  "profile": "WAVE_DEVELOPMENT",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "torch": "2.16.0+cpu",
+      "soundfile": "0.14.0",
+      "scikit-learn": "1.10.0"
+    },
+    "threads": 2,
+    "dirty": false
+  },
+  "seconds": {
+    "atomic_npz": 18.696984699995483,
+    "prepare": 25.608425000000352,
+    "extract_MFCC": 7.324895800000377,
+    "fit": 0.12086270000054355,
+    "temperature": 0.03874819999691681,
+    "evaluate": 1.9357906000004732,
+    "train_TinyCNN": 4.023332699997809,
+    "extract_TinyCNN": 20.46115070000087,
+    "train_PCGCNN": 2.984738500000276,
+    "extract_PCGCNN": 84.78429020000021,
+    "summarize": 1.309845500000847
+  },
+  "calls": {
+    "atomic_npz": 588,
+    "prepare": 1,
+    "extract_MFCC": 5,
+    "fit": 75,
+    "temperature": 90,
+    "evaluate": 15,
+    "train_TinyCNN": 5,
+    "extract_TinyCNN": 5,
+    "train_PCGCNN": 5,
+    "extract_PCGCNN": 5,
+    "summarize": 1
+  },
+  "bytes": {
+    "evidence": 4539261,
+    "features": 38807902,
+    "mel": 291599882
+  },
+  "min_available_GiB": 7.295337677001953,
+  "peak_system_used_GiB": 8.319278717041016,
+  "generation_seconds": 26.048877999999604,
+  "source_records": 294,
+  "mel_bytes": 291596746,
+  "runtime": 152.1653626999996,
+  "peak_MiB": 435.40234375,
+  "subjects": 49
+}

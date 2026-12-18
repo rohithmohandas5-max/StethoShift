@@ -1,0 +1,19 @@
+# Decisions | 2026-12-17
+- D01 Local Python 3.12.10 has compatible binary wheels. No registered 3.11. CPU build and two intra-op threads after synthetic timing. Rebenchmark for other workloads.
+- D02 Use pinned public metadata only. Retain unknown row and 10–19 ages with exclusion flags. Map explicit AS, AR, MR, MS and N binary fields only. Filename prefixes reveal class and must never enter model features. Repeated files require policy before weighting.
+- D03 Keep old quotas as scenarios. Independent roles outrank k targets. No ID list in prereg. No additional volunteer negatives. No claim of a clinical upper bound or first publication.
+- D04 Use compact CNN and classical baselines until encoder rights and CPU feasibility are established. Simulated responses are arbitrary functional tests. No measured rig cutoff yet.
+
+- D05 Keep lock seed 42 independent of development and selection seeds. No real split yet. A/B/C recommendation remains draft. Fixed quotas cannot alone justify exchangeable marginal calibration.
+- D06 Equal source weight after first valid take per session. Reject conflicting ancestry and incomplete synthetic pairs. Review real duplicates before applying.
+- D07 Use local MFCC study and synthetic compact CNN fallback pending weight verification. No automatic CUDA or third-party execution.
+
+- D08 Separate quality, OOD, sets and true-class acceptance from fixed-threshold performance. Ties use rounded confidence to 14 decimals. Preserve the severe calibration fixture unchanged.
+- D09 Separate random marginal calibration draws from planning quotas. In first rehearsal many random temperature subsets contained one class. Reserve up to two per class for temperature in B, with distinct fitting subjects. Retain all subjects in OOF tables.
+- D10 Retire version 1 replay markers for acquisition. Preserve original pilot artifacts. Session 3 design notes supersede prior synthetic implementation limitations where explicitly tested.
+
+## Session 4
+Keep feature rehearsal and WAV experiments distinct. Train each encoder on a fixed source pool per fold and seed. Reserve adaptation, temperature, validation and calibration separately, accepting smaller head training sets. Use within-fold pair weights to avoid comparing scores from different fitted models as though they shared a scale. See Session 4 audit response for limitations.
+
+## Session 5
+Separate the primary device comparison from target supervision and uncertainty allocation. Keep the combined D profile as the legacy command default for regression. Use four rotating windows per training subject per epoch in the research option, validation on every eligible inner recording, and match training band across fitting and selection. Keep calibration and fitting pools disjoint. Require prospective schedules and operator-declared pass links before paired use. Raw copies and failed attempts remain private. Human review is still needed to establish actual physical provenance.

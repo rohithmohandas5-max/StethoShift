@@ -1,0 +1,304 @@
+{
+  "generation_seconds": 8.472131000000445,
+  "source_records": 54,
+  "mel_bytes": 32200902,
+  "runtime": 106.23676280000018,
+  "peak_MiB": 423.73046875,
+  "subjects": 27,
+  "population": "SYNTHETIC",
+  "seed": 42,
+  "profile": "WAVE_SMOKE",
+  "family": "A",
+  "commit": "5bb9a5c",
+  "series": 60,
+  "paired_phone": {
+    "MFCC-full/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 5.521657205539062e-12,
+      "pooled_delta_ci": [
+        0.030555555555555558,
+        -0.011111111111111112,
+        0.0847916666666666
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          0.0,
+          0.1111111111111111
+        ],
+        "delta": 0.027777777777777776,
+        "pairs": 36
+      }
+    },
+    "MFCC/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 0.06165390836373886,
+      "pooled_delta_ci": [
+        -0.05555555555555547,
+        -0.2529166666666666,
+        0.1
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          -0.1111111111111111,
+          0.1111111111111111
+        ],
+        "delta": 0.0,
+        "pairs": 36
+      }
+    },
+    "PCGCNN-full/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 0.0,
+      "pooled_delta_ci": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "pairs": 36
+      }
+    },
+    "PCGCNN/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 0.1667370399676365,
+      "pooled_delta_ci": [
+        -0.011111111111111183,
+        -0.23069444444444442,
+        0.17513888888888876
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "delta": 0.2222222222222222,
+        "pairs": 36
+      }
+    },
+    "TinyCNN-full/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 0.0,
+      "pooled_delta_ci": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "pairs": 36
+      }
+    },
+    "TinyCNN/42/phone/A0": {
+      "control": "reference/A0",
+      "eligible": 27,
+      "matched": 27,
+      "mean_probability_change": 0.03542928556513181,
+      "pooled_delta_ci": [
+        -0.07777777777777783,
+        -0.25,
+        0.09180555555555543
+      ],
+      "within_delta_ci": {
+        "ci95": [
+          -0.08333333333333333,
+          0.2777777777777778
+        ],
+        "delta": 0.08333333333333333,
+        "pairs": 36
+      }
+    }
+  },
+  "band_loss": {
+    "MFCC/42/common/A0": {
+      "common_minus_full": {
+        "ci95": [
+          -0.16666666666666666,
+          0.0
+        ],
+        "delta": -0.05555555555555555,
+        "pairs": 36
+      },
+      "eligible": 27,
+      "matched": 27
+    },
+    "PCGCNN/42/common/A0": {
+      "common_minus_full": {
+        "ci95": [
+          -0.4444444444444444,
+          0.0
+        ],
+        "delta": -0.2222222222222222,
+        "pairs": 36
+      },
+      "eligible": 27,
+      "matched": 27
+    },
+    "PCGCNN/42/common/native": {
+      "common_minus_full": {
+        "ci95": [
+          -0.2777777777777778,
+          0.16666666666666666
+        ],
+        "delta": -0.08333333333333333,
+        "pairs": 36
+      },
+      "eligible": 27,
+      "matched": 27
+    },
+    "TinyCNN/42/common/A0": {
+      "common_minus_full": {
+        "ci95": [
+          -0.18124999999999997,
+          0.2777777777777778
+        ],
+        "delta": 0.05555555555555555,
+        "pairs": 36
+      },
+      "eligible": 27,
+      "matched": 27
+    },
+    "TinyCNN/42/common/native": {
+      "common_minus_full": {
+        "ci95": [
+          -0.19444444444444445,
+          0.16666666666666666
+        ],
+        "delta": 0.0,
+        "pairs": 36
+      },
+      "eligible": 27,
+      "matched": 27
+    }
+  },
+  "phone_pooled": {
+    "MFCC-full/42/phone/A0": {
+      "auroc": 0.5472222222222223,
+      "brier": 0.44444444443305847,
+      "ece": 0.4444444444367949,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5361111111111111,
+      "saturated": 9,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "MFCC/42/phone/A0": {
+      "auroc": 0.5888888888888889,
+      "brier": 0.3153702386718336,
+      "ece": 0.32602329589170786,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5888888888888889,
+      "saturated": 0,
+      "sensitivity": 0.7333333333333333,
+      "specificity": 0.25
+    },
+    "PCGCNN-full/42/phone/A0": {
+      "auroc": 0.5,
+      "brier": 0.4444444444444444,
+      "ece": 0.4444444444444444,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5,
+      "saturated": 27,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "PCGCNN-full/42/phone/native": {
+      "auroc": 0.5277777777777778,
+      "brier": 0.24840469152894606,
+      "ece": 0.0568781884675274,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5277777777777778,
+      "saturated": 0,
+      "sensitivity": 0.6,
+      "specificity": 0.5
+    },
+    "PCGCNN/42/phone/A0": {
+      "auroc": 0.5388888888888889,
+      "brier": 0.41643607309459774,
+      "ece": 0.4244199843722597,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5388888888888889,
+      "saturated": 0,
+      "sensitivity": 0.9333333333333333,
+      "specificity": 0.0
+    },
+    "PCGCNN/42/phone/native": {
+      "auroc": 0.4444444444444444,
+      "brier": 0.24816175100395818,
+      "ece": 0.030033231870281493,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.4444444444444444,
+      "saturated": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "TinyCNN-full/42/phone/A0": {
+      "auroc": 0.5,
+      "brier": 0.4444444444444444,
+      "ece": 0.4444444444444444,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5,
+      "saturated": 27,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "TinyCNN-full/42/phone/native": {
+      "auroc": 0.4722222222222222,
+      "brier": 0.2515276536317468,
+      "ece": 0.06659204890938249,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.4722222222222222,
+      "saturated": 0,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    },
+    "TinyCNN/42/phone/A0": {
+      "auroc": 0.6444444444444444,
+      "brier": 0.42180298938357585,
+      "ece": 0.43131380296576305,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.6444444444444444,
+      "saturated": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "TinyCNN/42/phone/native": {
+      "auroc": 0.5444444444444444,
+      "brier": 0.2515638194506523,
+      "ece": 0.06875583425160207,
+      "n": 27,
+      "pairs": 180,
+      "probability_auc": 0.5444444444444444,
+      "saturated": 0,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    }
+  }
+}

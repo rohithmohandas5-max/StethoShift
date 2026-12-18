@@ -1,0 +1,6 @@
+{
+ "physical":false,"batch":"","session":"","pass_id":"","capture_time":"",
+ "role":"calibration","phantom":"","placement":"","playback_gain":"",
+ "configuration":"","recording_gain":{"reference":"","direct":""},
+ "notes":"","retry_of":null
+}

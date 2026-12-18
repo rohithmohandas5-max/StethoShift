@@ -1,0 +1,5 @@
+{
+"SMOKE":{"counts":[12,19],"hold":[2,3],"folds":3,"budgets":[4],"selections":2,"cal":6,"sites":2,"positions":1,"sessions":1,"alpha":0.1,"seed":42},
+"DEVELOPMENT":{"counts":[17,42],"hold":[3,7],"folds":4,"budgets":[4,10],"selections":4,"cal":12,"sites":3,"positions":2,"sessions":1,"alpha":0.1,"seed":42},
+"REHEARSAL":{"counts":[21,82],"hold":[4,16],"folds":5,"budgets":[4,10],"selections":20,"cal":20,"sites":4,"positions":2,"sessions":2,"alpha":0.1,"seed":42}
+}

@@ -1,0 +1,18 @@
+# Repository evidence • 18 December 2026
+
+Static inspection of public metadata, issue threads, documentation and selected source. No external model code executed. No dataset audio or weights retrieved. Pins below identify reviewed versions, not blanket permission. See [prior art](PRIOR_ART_COMPARISON.md) for additional repositories and design consequences.
+
+## Dataset provenance
+
+[sani002/BMD-HS-Dataset at 4745751](https://github.com/sani002/BMD-HS-Dataset/tree/4745751855d15ff5fc9aaed29c32ad3ec7a5d409) remains the main tip and study pin. The API resolved sani002/HS-Dataset to that repository. The mHealthBuet/BMD-HS-Dataset lookup returned 404. No verified ownership transfer. No tags, GitHub releases or enabled Discussions observed. The README now cites [Ali et al., 2026](https://doi.org/10.1016/j.cmpbup.2026.100237). Retain the [preprint](https://arxiv.org/abs/2409.00724) comparison separately pending confirmation of the paper populations.
+
+History includes redaction 0e02f19, licence additions e42438f and 2d58594, citation changes, CSV correction and MVP note 98906f2, removal of a redundant spreadsheet and a [licence change](https://github.com/sani002/BMD-HS-Dataset/commit/4745751855d15ff5fc9aaed29c32ad3ec7a5d409). Avoid legacy clinical files. [Issue 1](https://github.com/sani002/BMD-HS-Dataset/issues/1) contains community split advice. [Issue 4](https://github.com/sani002/BMD-HS-Dataset/issues/4) is closed without a discussion resolving duplicates. A collaborator described CC BY in [issue 3](https://github.com/sani002/BMD-HS-Dataset/issues/3) on 19 February 2026. The 19 March revision replaced that text with CC BY-NC-ND 4.0 in both files. Use the latter for this pin. No determination of rights for earlier recipients.
+
+The [inventory reconciliation](DATASET_RECONCILIATION.md) applies unchanged. Joint train and additional metadata tables provide nonexclusive lesion flags and age groups. The out-of-scope MVP row is explained. Five uncertain ages and five within-subject duplicate blob pairs still require resolution. The 103 provisional adults are an arithmetic scenario. No waveform verification or release approval. Clinical location confounding may survive patient grouping. This dataset supplies source material, no model weights or evidence of robustness. Cite and retain metadata locally under the [rights review](DATA_LICENCE_MATRIX.md). No redistribution planned.
+
+## Model provenance
+
+* [applewpj/AuscultaBase at ffc44b5](https://github.com/applewpj/AuscultaBase/tree/ffc44b5c8cba1a5bf75dd41cbf82db1554c418da) matches the previous audit. [Paper](https://arxiv.org/abs/2411.07547). No GitHub release or recognized repository licence. [Issue 1](https://github.com/applewpj/AuscultaBase/issues/1) requests a hosted model and showed no reply. The README links Drive. Neither trusted digest nor weight permission verified. Learnable body-sound features are prior work. Defer reuse.
+* [evelyn0414/OPERA at 3622310](https://github.com/evelyn0414/OPERA/tree/3622310e667afb8aa40169050b4dd45de75946a2) implements [OPERA](https://arxiv.org/abs/2406.16148). MIT code, separate [model listing](https://huggingface.co/evelyn0414/OPERA/tree/main) marked CC BY-NC 4.0, different corpus terms. Preserve notices, verify exact asset rights and provenance before any use. Respiratory transfer is a precedent for feature extraction, with uncertain PCG applicability. No GitHub release observed. Issues 2 and 6 concern environment and model settings. Defer integration.
+
+See [encoder notes](ENCODER_FEASIBILITY.md) for feasibility. These repositories do not establish novelty for the proposed paired estimand.

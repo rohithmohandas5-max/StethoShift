@@ -1,0 +1,10 @@
+# Draft options
+run.cmd designs emits all folds as JSON, counts ordered normal/disease. 15, 20 or 25 locked subjects leave 18/70, 17/66 or 16/62 development. Four folds give larger test groups but fewer training normals than five. Remaining normals are available to the head, no spare subjects after allocation. Feasible means arithmetic only.
+
+Recommend a common 4/16 lock and five development folds. Fold 0 has 4/14 test, 13/52 available. Other folds have 3–4/13 test. A uses all available for a fixed source model and paired channel minus reference AUROC. Treat RQ1 as primary estimand. With only four locked normals specificity moves by .25 per error and even 4/4 has Wilson lower bound about .51. This is a replication check with weak precision. No strong confirmatory claim from a point estimate.
+
+B independently trains on 11/50 after balanced k4 or 8/47 after k10 in fold 0. Proportional 2/8 at k10 preserves more normals. k20 balanced leaves three, k30 impossible. Repeat selections 0,1,2 within fixed outer folds. Compare controls trained on matched head subjects. Average seed predictions before subject resampling. Report selection spread separately. Combined scenarios charge 2/2 temperature and 9/9 calibration. Negative head entries are deficits.
+
+C trains independently on 9/36 with marginal calibration 4/16. Rank 19 of 20, grid 1/21. Avoid deliberate label quotas for formal marginal claims, draw randomly from exchangeable subjects and recompute actual counts. Fixed quota scenarios are planning approximations. Class-specific 9/9 leaves only 4/43 and uses each class maximum, grid .1. Below nine rank exceeds sample size and threshold is infinite. Marginal coverage cannot promise class coverage. No temperature or OOD fitting in primary C. Require extra distinct roles for extensions. No tuning on test or calibration.
+
+Propose secondary exploratory RQ2–3 with paired intervals and conditional RQ4. Retain original targets pending review. Evaluate pooled subject predictions plus fold summaries, acknowledge overlapping training sets and conditional bootstrap uncertainty. No partitions frozen.

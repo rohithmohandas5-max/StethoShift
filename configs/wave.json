@@ -1,0 +1,6 @@
+{
+ "defaults":{"sr":4000,"stride":2.5,"folds":5,"simulation":731,"lock":42,"split":42,"augmentation":391,"selection":59,"bootstrap":246,"models":["MFCC","TinyCNN","PCGCNN"],"alpha":0.1,"batch":8,"band":[60,700],"noise":0.002,"gain":0.9,"drift_ppm":0,"cutoffs":[380,520,280],"dropout":0,"mode":"subject"},
+ "WAVE_SMOKE":{"counts":[14,18],"hold":[2,3],"sites":2,"positions":1,"sessions":1,"duration":5,"extra":2.5,"cal":5,"k":4,"epochs":2},
+ "WAVE_DEVELOPMENT":{"counts":[17,42],"hold":[3,7],"sites":3,"positions":2,"sessions":1,"duration":7.5,"extra":2.5,"cal":10,"k":4,"epochs":4},
+ "WAVE_REHEARSAL":{"counts":[21,82],"hold":[4,16],"sites":4,"positions":2,"sessions":1,"duration":20,"extra":0,"cal":16,"k":10,"epochs":6}
+}
