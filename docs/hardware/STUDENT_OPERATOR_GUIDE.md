@@ -26,6 +26,8 @@ Copy an existing authorized mono WAV into this batch as reference.wav, then the 
 .\pilot.cmd report --batch BATCHHEX
 ```
 
+Preserve each original privately under SESSION/PASS/DEVICE.wav before staging. Keep one declaration named PASS.json per pair. For a fresh replay use a new pass and reference, and set retry_of to the failed take when applicable.
+
 Use REFHEX only from the matching session, pass and placement. To use a different declaration in the batch add --pass-file pass02.json to both imports. For electret or coupled change the target name, WAV filename and gain key. Direct and coupled need separate phone passes.
 
 ## Decision checklist
@@ -34,3 +36,11 @@ Use REFHEX only from the matching session, pass and placement. To use a differen
 - Inspect take/qc.json, response.svg when available, batch/session.md and passes.json. Check the actual gain, drift and ambient noise manually. Use engineering.json for an aggregate local report. It contains no waveform or individual pass IDs.
 - Require at least three independent calibration placements per device and reference. A repeat at the same mount is not a new placement. Check reference instability, missing bins and setting conflicts before trusting any candidate. Keep evaluation mounts separate. See [calibration integrity](CALIBRATION_INTEGRITY.md).
 - Do not upload files. No candidate or a passing technical report authorizes patient replay.
+
+## How to choose a reference
+
+The single template configs/pass.example.json is copied with only batch filled. Use anonymous letters, digits, underscores or hyphens (1 to 48 characters) for session, pass_id, configuration, fixture, placement and reference_placement. Never put names in these fields. Target placement identifies the target mount. Reference placement identifies the independent comparator mount.
+
+Match all six codes in references. Use a qualified reference_take only when incomplete is true and your recorded target is missing. A failed target requires review and usually a fresh pair. Complete passes are closed. Older missing fields display UNCONFIRMED. Historical reports retain their original placement fallback. Verify legacy records manually, leave them untouched and use a new complete declaration and new pass for future captures.
+
+DIGITAL_SYNTHETIC is file loopback. MOCK_SYNTHETIC_FILE is a segregated rehearsal with physical false for new mock files. Historical mock reports can contain physical true for the old importer. Their acquisition remains mock. PHYSICAL_SYNTHETIC_SOURCE in the template is intended use only. Keep physical false until an inspected real bench pass exists. Metadata cannot prove physical origin. Never move mock files to a bench batch. Use pilot.cmd for all pilot operations. replay.cmd is a separate development utility.

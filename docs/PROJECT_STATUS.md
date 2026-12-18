@@ -1,3 +1,7 @@
+# Session 8B preparation | 19 December 2026
+
+Local suite passed 87 tests with zero failures or skips. Lint and formatting passed. The 48 kHz digital file loopback recovered both segments without retries. The isolated mock rehearsal completed 11 passes with 22 qualified mock takes and 11 distinct mock references. No physical pilot, equipment approval or purchases. Begin with the [staff worksheet](hardware/COMPATIBILITY_WORKSHEET.md), [conditional costs](hardware/PROCUREMENT_SCENARIOS.md), [dry fixture](hardware/PHANTOM_ASSEMBLY.md), [schedule](hardware/PILOT_SCHEDULE.md) and [operator guide](hardware/STUDENT_OPERATOR_GUIDE.md). [Post-hoc equalisation](research/EQUALISATION_STABILITY.md) found improvements in seven of ten generated realizations, dominated by three. No method frozen.
+
 # Session 8A | synthetic laboratory preparation
 
 [Current validation](research/SESSION8A_VALIDATION.md) covers 24 generated MFCC experiments, matched TinyCNN exposure and an isolated 48 kHz file rehearsal. The original filter shift replicated but the direction reversed in four of ten new waveform realizations. The mean phone Brier remained worse than training prevalence. Exposure improved recording coverage without resolving phone decision bias.

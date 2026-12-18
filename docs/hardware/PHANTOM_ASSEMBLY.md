@@ -1,0 +1,12 @@
+# Dry fixture | unpowered mechanical preparation
+
+Provisional plan only. This phantom provides a repeatable acoustic path. No human tissue equivalence has been established.
+
+1. Measure the clear inside diameter at the base and fill line, usable height excluding lid intrusion, flat outside base span, wall thickness and membrane clearance. Target a straight 120 mm bore, 25 mm fill and sufficient measured headroom for an undistorted seal. For a cylinder use pi x (diameter mm / 2) squared x depth mm / 1000 = 282.7 mL. For taper or ribs measure water volume to the mark separately.
+2. Away from electronics first inspect tub, seams and lid. Leak-test over dry paper with water, empty and dry. Obtain staff approval of material and heat handling. Proposed trials use food agar at 1 or 2 g per 100 mL final volume (about 2.83 or 5.65 g). Follow supplier preparation instructions. Record lot, water, final volume, bubbles, set time, temperature and age. Cool fully before sealing and check again for wetness.
+3. Support the tub independently. Size a dry gasket to the measured speaker rim. Maintain cone excursion clearance. Clamp only the frame and keep electronics away until leak review passes. If the rim or tub differs, redraw the aperture and gap, verify stability and assign a new fixture code.
+4. Mark center, orientation and two coordinates for each pad. Use separate stands for reference and target. Fix reference angle and distance. Index a dry phone cradle without covering ports or loading the screen. Support phone weight separately. Keep chestpiece face flush, record bore and tubing length and adapt the dry plug to the actual opening. No worn earpieces or split tube.
+5. Measure contact with a tared scale and the same stop. Log the indicated grams and holder geometry per channel. Aim within 5% on reseating and record exceptions. Match gel temperature within 2 degrees C and age within 15 minutes for comparable preparations. Revisit tolerances with staff.
+6. Photograph apparatus only, including rim, dry base, side depth, top marks, load and port clearance. Label independent remounts. Stop for cracks, bulging, moisture or contamination. Remove electronics before cleaning. Dispose of gel as directed by the lab, keep solids out of drains and dry the fixture.
+
+See [labelled drawing](PHANTOM_SCHEMATIC.svg). Record actual values on the pilot log. Changed geometry, gel or wiring requires separate characterization.

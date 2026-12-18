@@ -25,3 +25,6 @@ Preserve legacy probabilities and score metrics. Report direct probability ranks
 Sort paired keys before bootstrap. Report source-prevalence skill, class denominators and direct probability ranking separately. Keep the original digital input beside the simulated reference. Treat weighting, nested thresholds, exposure gates, code-span flags and fixed-source adaptation as exploratory controls. Preserve historical cohorts and reports.
 
 Session 8A. Retain every independent reference observation. Count independent remounts, never the number of repeated files. Any unstable reference bin withholds the proposed common band pending investigation. Keep MFCC and the historical selection policy available despite exploratory alternatives. Separate waveform, identity, split, channel and initialization sensitivity. Do not count repeated realizations as new patients.
+
+## Session 8B
+Keep equalisation exploratory given concentrated gains. Use four independent calibration blocks for balanced phone order, two separate evaluation blocks and a fresh reference per pass. Keep engineering pairs separate. No bandwidth assignment before physical review.

@@ -52,7 +52,8 @@ def archive(folder, file, out, report, y, rate, meta, reference):
             not meta
             or meta.get("batch") != folder.name
             or meta["role"] not in ("calibration", "evaluation")
-            or meta["physical"] is not True
+            or meta["physical"]
+            is not (report["acquisition"] == "PHYSICAL_SYNTHETIC_SOURCE")
         ):
             raise ValueError
         for field in (

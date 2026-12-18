@@ -1,3 +1,5 @@
+> See [updated scenarios](PROCUREMENT_SCENARIOS.md) for current price observations and [compatibility review](COMPATIBILITY_WORKSHEET.md) before decisions. Earlier prices below are historical.
+
 # Bench bill of materials | 18 December 2026
 Ceiling Rs 1500 including freight and adapters. Listings are observations, not quotations. Check delivery to Kochi, taxes, actual stock and matching revision with the lab before approval.
 

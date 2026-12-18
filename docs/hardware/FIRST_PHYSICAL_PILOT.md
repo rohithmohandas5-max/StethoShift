@@ -2,6 +2,8 @@
 
 The first goal is one traceable reference and target pair. No patient clips, people wearing the scope, volunteers or voices in captures. The software handles files only. Print BENCH_CARD.html and copy PILOT_LOG.md for every attempt.
 
+Follow the [staged schedule](PILOT_SCHEDULE.md) and [operator commands](STUDENT_OPERATOR_GUIDE.md). Use anonymous codes for both placements, fixture and configuration.
+
 ## Before power
 
 1. Bring the laptop with working local environment, charged S24, USB transfer cable, dry holders, marked ruler, inventory, phantom recipe and the approved parts. Ask staff for the reference chain, interface, regulated supply, stand, scale and inspection. Confirm permission to use the bench.
@@ -28,7 +30,7 @@ Check both clips, the sweep and zero retries. The digital warning about a missin
 
 7. Use an approved recorder that can save mono uncompressed PCM WAV, preferably 48 kHz. Check a short file and the actual header. Log the app version, gain and processing. Do not rename AAC or M4A to WAV. If the app cannot provide the format, stop and request a suitable recorder.
 8. Only after inspection, start muted. With staff supervision, use a low-level test to establish clear unclipped playback. Never listen through worn earpieces. Stop for heat, rattling or moisture. Lock gain. Start the reference recorder and phone before manually playing playlist.wav once. Leave silence after the end. Stop both within 180 seconds. Preserve the original files and capture times separately.
-9. Use the generated pass.json. Enter fixture and reference_placement for the actual setup and independent reference remount. Fill in pass.json once for both instruments. Set physical to true only for actual bench capture. Use the batch folder name, anonymous session code, unique pass_id, ISO pass start time with offset, calibration or evaluation role, phantom and placement codes, fixed playback gain, configuration description, recording_gain map with reference and direct, and notes. Use quoted strings for gains, including automatic if unavoidable. For later passes replace direct with coupled or electret. Do not reuse a reference. Keep retry_of null unless linking a failed take from this batch.
+9. Use the generated pass.json. Enter fixture and reference_placement for the actual setup and independent reference remount. Fill in pass.json once for both instruments. Set physical to true only for actual bench capture. Use the batch folder name, anonymous session code, unique pass_id, ISO pass start time with offset, calibration or evaluation role, phantom and placement codes, fixed playback gain, configuration code, recording_gain map with reference and direct, and notes. Use quoted strings for gains, including automatic if unavoidable. For later passes replace direct with coupled or electret. Do not reuse a reference. Keep retry_of null unless linking a failed take from this batch.
 10. Copy the two original mono files into the batch directory as reference.wav and direct.wav. Keep the unchanged pass.json for both imports. Record the take folder printed by the first command. Substitute that value for REFHEX in the second.
 
 ```powershell

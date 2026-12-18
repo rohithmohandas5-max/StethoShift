@@ -161,3 +161,6 @@ Read [current status](docs/PROJECT_STATUS.md), [validation and replication comma
 ```
 
 Replace BATCHHEX with the new batch folder name. Synthetic rehearsal opens no audio devices. Use the blank [equipment intake](docs/hardware/EQUIPMENT_INTAKE.csv) at the unpowered lab visit. Do not enable patient recording or evaluation.
+
+## Session 8B preparation
+Start with the [staged schedule](docs/hardware/PILOT_SCHEDULE.md), [compatibility worksheet](docs/hardware/COMPATIBILITY_WORKSHEET.md) and [file-only commands](docs/hardware/STUDENT_OPERATOR_GUIDE.md). Keep completed intake forms in private/. Use the shared template only for blank examples. Physical work awaits clearance. See [equalisation stability](docs/research/EQUALISATION_STABILITY.md) for post-hoc synthetic evidence.

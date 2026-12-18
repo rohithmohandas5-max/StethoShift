@@ -18,7 +18,7 @@ Reference and ADC | | | | |
 Electret and adapter | | | | |
 Scope and holder | | | | |
 
-Session / configuration / batch / pass / role / placement = ______
+Session / configuration / batch / pass / role / target placement / reference placement = ______
 Mixture / depth / temperature / age / ambient / load / gain = ______
 Phone settings / recorder / sample rate / channels / processing = ______
 Reference take / target take / capture time / verified pair = ______

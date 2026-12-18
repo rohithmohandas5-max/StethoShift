@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-labelledby="title">
+<title id="title">StethoShift proposed dry fixture section and isolated signal paths</title>
+<rect width="840" height="520" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#16374a" font-size="17">
+<text x="24" y="34" font-size="24" font-weight="bold">01   Dry fixture section / proposed dimensions</text>
+<text x="25" y="64">Reference stand</text><text x="491" y="64">Indexed phone or chestpiece holder</text>
+<g fill="none" stroke="#193e52" stroke-width="4">
+<path d="M36 298V88H260V126 M780 298V88H517V116"/>
+<path d="M174 170V271H612V170Z" fill="#eef4f8"/>
+<path d="M174 170H612" stroke="#008579" stroke-width="8"/>
+<path d="M234 127H286V150H234Z M466 117H568V166H466Z" fill="#bfd6de"/>
+<path d="M210 271V306H162 M579 271V306H626"/>
+<path d="M317 274V296H350V274 M436 274V296H469V274" stroke="#008579"/>
+<path d="M308 298H355L373 326H413L432 298H478 M360 331H426V359H360Z" fill="#c4d9e3"/>
+</g>
+<rect x="177" y="194" width="432" height="74" fill="#ccefe8"/>
+<text x="281" y="225">Sealed agar / 25 mm fill</text>
+<text x="252" y="251">120 mm internal diameter, nominal</text>
+<text x="21" y="163">Dry membrane</text><text x="625" y="191">Independent</text><text x="625" y="212">supports</text>
+<text x="31" y="341">Rim gasket</text><text x="497" y="316">Air gap above free cone</text>
+<path d="M133 335L330 285 M490 310L398 285" stroke="#007970" stroke-width="2" fill="none"/>
+<text x="300" y="381">40 mm passive driver</text>
+<path d="M24 397H814" stroke="#193e52"/>
+<text x="24" y="425">Playback    Laptop / DAC  →  analogue amplifier  →  floating speaker pair only</text>
+<text x="24" y="452">Capture      Reference  →  matched preamp / ADC    |    Target  →  phone or approved ADC</text>
+<text x="24" y="493" fill="#973c20">Not to scale. Keep electronics dry. Never connect speaker terminals to recording inputs.</text>
+</g></svg>

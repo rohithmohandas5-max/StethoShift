@@ -123,6 +123,8 @@ def test_student_cli_files_only(tmp_path, monkeypatch, capsys):
         pass_id="p",
         capture_time="2026-12-18T12:00:00+05:30",
         placement="a",
+        fixture="F1",
+        reference_placement="R2",
         role="evaluation",
         phantom="mock",
         configuration="mock",
@@ -140,10 +142,79 @@ def test_student_cli_files_only(tmp_path, monkeypatch, capsys):
         assert "PCM_16" in cli("validate", "--device", d)
     cli("import", "--device", "reference")
     ref = next(t for t in ac.passes.history(folder) if t["device"] == "reference")
-    assert ref["take"] in cli("references")
+    lookup = json.loads(cli("references"))[0]
+    assert (
+        lookup["reference_take"] == ref["take"]
+        and lookup["reference_placement"] == "R2"
+    )
+    assert lookup["target_placement"] == "a" and lookup["incomplete"]
+    assert lookup["targets"] == {"direct": "missing"} and "notes" not in lookup
+    with pytest.raises(SystemExit):
+        cli("import", "--device", "direct")
     assert '"qualified": true' in cli(
         "import", "--device", "direct", "--reference", ref["take"]
     )
+    assert not json.loads(cli("references"))[0]["incomplete"]
     cli("report")
     aggregate = json.loads((folder / "engineering.json").read_text())
     assert aggregate["complete"] == 1 and ref["take"] not in str(aggregate)
+
+
+def test_template_and_mock_guard(tmp_path, monkeypatch):
+    import sys
+    from pathlib import Path
+    from stethoshift import acquisition as ac
+
+    source = Path("configs/pass.example.json").read_bytes()
+    monkeypatch.chdir(tmp_path)
+    Path("configs").mkdir()
+    Path("configs/pass.example.json").write_bytes(source)
+    monkeypatch.setattr(sys, "argv", ["pilot", "prepare", "--order", "0"])
+    pilot.main()
+    folder = next(Path("data/replay").iterdir())
+    m = json.loads((folder / "pass.json").read_text())
+    assert m == dict(json.loads(source), batch=folder.name)
+    assert not m["physical"] and m["fixture"] == m["reference_placement"] == ""
+    m.update(physical=True)
+    (folder / "mock-only.flag").touch()
+    with pytest.raises(ValueError, match="Mock-only"):
+        ac.ingest(folder, folder / "playlist.wav", "reference", meta=m)
+    manifest = folder / "manifest.json"
+    manifest.write_text(json.dumps(dict(json.loads(manifest.read_text()), mock=True)))
+    with pytest.raises(ValueError, match="declarations"):
+        ac.ingest(folder, folder / "playlist.wav", "reference", meta=m)
+
+
+def test_legacy_reference_lookup(tmp_path):
+    from stethoshift import passes
+
+    t = tmp_path / "abc"
+    t.mkdir()
+    passes.save(
+        t / "qc.json",
+        dict(
+            device="reference",
+            take="abc",
+            acquisition="PHYSICAL_SYNTHETIC_SOURCE",
+            qualified=False,
+            retry=[],
+            declaration=dict(
+                placement="X", configuration="private notes!", notes="secret"
+            ),
+        ),
+    )
+    row = pilot.reference_rows(tmp_path)[0]
+    assert (
+        row["reference_placement"] == "UNCONFIRMED" and row["target_placement"] == "X"
+    )
+    assert row["incomplete"] and not row["qualified"] and "private" not in str(row)
+
+
+def test_flip_limits():
+    from tools.equalisation8 import bounds, analyze
+
+    m = dict(classes=[4, 6], specificity=0.5, sensitivity=1)
+    assert bounds(m, m) == (0, 4)
+    assert bounds(m, dict(m, sensitivity=0)) == (6, 10)
+    with pytest.raises(ValueError):
+        analyze({})

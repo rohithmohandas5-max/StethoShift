@@ -40,3 +40,5 @@ private/
 captures/
 credentials*.json
 pass.json
+
+/lab_pack/

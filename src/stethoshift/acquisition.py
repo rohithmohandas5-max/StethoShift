@@ -211,6 +211,8 @@ def ingest(
     )
     report.update(source_type="SYNTHETIC", qualified=False)
     physical = report["acquisition"] == "PHYSICAL_SYNTHETIC_SOURCE"
+    if physical and (folder / "mock-only.flag").exists() and not manifest.get("mock"):
+        raise ValueError("Mock-only batch cannot accept physical evidence")
     if physical and manifest.get("mock"):
         report["acquisition"] = "MOCK_SYNTHETIC_FILE"
     if (

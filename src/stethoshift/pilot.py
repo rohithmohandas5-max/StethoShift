@@ -3,6 +3,7 @@
 import argparse
 import json
 import uuid
+import re
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -147,6 +148,68 @@ def export(folder):
     return report
 
 
+CODES = (
+    "session",
+    "pass_id",
+    "placement",
+    "reference_placement",
+    "configuration",
+    "fixture",
+)
+
+
+def code(value):
+    return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,48}", value)
+
+
+def reference_rows(folder):
+    groups = ac.passes.session(folder)
+    attempts = list(ac.passes.history(folder))
+    rows = []
+    for t in sorted(attempts, key=lambda t: t["take"]):
+        if t["device"] != "reference":
+            continue
+        m = t.get("declaration")
+        if not isinstance(m, dict):
+            m = {}
+        row = {k: m[k] if code(m.get(k)) else "UNCONFIRMED" for k in CODES}
+        row["target_placement"] = row.pop("placement")
+        g = groups.get(json.dumps([m.get("session"), m.get("pass_id")]), {})
+        gains = m.get("recording_gain")
+        targets = {}
+        for d in ("direct", "coupled", "electret"):
+            if isinstance(gains, dict) and d in gains:
+                linked = [
+                    a
+                    for a in attempts
+                    if a["device"] == d
+                    and a.get("reference_take") == t["take"]
+                    and a.get("declaration") == m
+                ]
+                targets[d] = (
+                    "qualified"
+                    if any(a.get("qualified") for a in linked)
+                    else "failed"
+                    if linked
+                    else "missing"
+                )
+        valid = bool(t.get("qualified"))
+        rows.append(
+            dict(
+                **row,
+                reference_take=t["take"] if code(t["take"]) else "INVALID",
+                qualified=valid,
+                targets=targets,
+                incomplete=not (
+                    valid
+                    and g.get("complete")
+                    and g["takes"].get("reference") == t["take"]
+                ),
+            )
+        )
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -165,12 +228,7 @@ def main():
     if args.action == "prepare":
         folder, duration = playlist(args.order)
         template = json.loads(Path("configs/pass.example.json").read_text())
-        template.update(
-            batch=folder.name,
-            acquisition="PHYSICAL_SYNTHETIC_SOURCE",
-            fixture="",
-            reference_placement="",
-        )
+        template["batch"] = folder.name
         ac.passes.save(folder / "pass.json", template)
         print(folder / "playlist.wav", folder / "pass.json")
         print(
@@ -194,10 +252,7 @@ def main():
         print(folder / "session.md", folder / "engineering.json")
         return
     if args.action == "references":
-        for t in ac.passes.history(folder):
-            if t["device"] == "reference" and t.get("qualified"):
-                m = t["declaration"]
-                print(m["session"], m["pass_id"], m["placement"], t["take"])
+        print(json.dumps(reference_rows(folder), indent=2))
         return
     device = "simulation" if args.action == "loopback" else args.device
     if not device:
@@ -220,11 +275,12 @@ def main():
         meta = json.loads(p.read_text(encoding="utf-8-sig"))
         if (
             not isinstance(meta, dict)
-            or not meta.get("physical")
+            or meta.get("physical") is not True
+            or any(not code(meta.get(k)) for k in CODES)
             or meta.get("acquisition") != "PHYSICAL_SYNTHETIC_SOURCE"
         ):
             parser.error(
-                "Physical synthetic-source declaration required. Other populations disabled."
+                "Use physical true only after inspection and fill session, pass_id, placement, reference_placement, fixture and configuration with anonymous codes. Other populations disabled."
             )
         if device != "reference" and not args.reference:
             parser.error("Use references and supply the exact --reference take")

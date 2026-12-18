@@ -36,3 +36,6 @@ Session 6 | Paired synthetic matrix, saturation reconstruction, coverage at sele
 Session 7 completed synthetic statistical and reference audits. Next test reference sensitivity across additional generated cohorts, test quiet-signal controls and resolve laboratory access. No automatic large rehearsal.
 
 Session 8A. Verified file-only pass integrity and common-band MFCC replication, generator controls, matched exposure training and isolated physical-pilot simulation. Next P10 unpowered lab intake, then separately cleared synthetic-only fixture checks. Preserve P11 restrictions and draft protocol. No real-data or hardware readiness claimed.
+
+## 8B preparation
+P0 passed. P1 and P2 await actual models, loan decisions and supervised inspection. One matched generated direct-phone pair is the next engineering goal. Full calibration and all genuine work remain pending.

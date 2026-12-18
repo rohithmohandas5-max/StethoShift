@@ -17,6 +17,7 @@ def run():
     mfile = folder / "manifest.json"
     manifest = json.loads(mfile.read_text())
     passes.save(mfile, dict(manifest, mock=True))
+    (folder / "mock-only.flag").touch()
     loop = ac.ingest(folder, file, "simulation")
     assert loop["complete"]
     x, sr = sf.read(file)
@@ -40,7 +41,7 @@ def run():
     def declaration(i, p, d, role="calibration"):
         return dict(
             batch=folder.name,
-            physical=True,
+            physical=False,
             acquisition="MOCK_SYNTHETIC_FILE",
             capture_time="2026-12-18T10:00:00+05:30",
             role=role,
