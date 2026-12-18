@@ -126,3 +126,26 @@ cmd.exe /c "call local.cmd && .venv\Scripts\python tools/secondary.py HEX"
 ~~~
 
 Reports live under logs with the run suffix. They leave the original registry and results unchanged. Read [Session 6](docs/research/SESSION6_VALIDATION.md), [saturation analysis](docs/research/SATURATION_ANALYSIS.md), [band controls](docs/research/BANDWIDTH_CONTROLS.md) and the [lab checklist](docs/hardware/LAB_VISIT_CHECKLIST.md).
+
+## Session 7 | statistical controls and reference attribution
+
+See [validation and limitations](docs/research/SESSION7_VALIDATION.md) and [aggregate evidence](examples/synthetic/session7.json). The Session 6 archive is historical. Use version 2 intervals from [the ordering correction](docs/research/STATISTICAL_REPRODUCIBILITY.md).
+
+From a Windows Command Prompt at the project root, after setup and a complete development benchmark with --matrix, set the run suffix and execute one command at a time. For a new run first generate its diagnostics. Do not substitute a different model's cache or resume a historical job under changed source.
+
+~~~bat
+call local.cmd
+set MATRIX=HEX
+.venv\Scripts\python -m tools.diagnose %MATRIX%
+.venv\Scripts\python -m tools.contrasts %MATRIX%
+.venv\Scripts\python -m tools.controls7 %MATRIX%
+.venv\Scripts\python -m tools.reference7 %MATRIX%
+.venv\Scripts\python -m tools.operating7 %MATRIX%
+.venv\Scripts\python -m tools.sanity7 %MATRIX%
+.venv\Scripts\python -m tools.fixed7 %MATRIX%
+.venv\Scripts\python -m tools.quality7 %MATRIX%
+.venv\Scripts\python -m tools.fixed7 %MATRIX% --tiny
+.venv\Scripts\python -m tools.evidence7 %MATRIX%
+~~~
+
+Replace HEX with the generated suffix. These tools write local reports under logs and require the original generated development mel and feature caches. The --tiny control trains only the first restricted fold and can reuse its own hashed weights on repeat. The optional --require-exposure flag for a future wave --matrix --family A --research-training run gates checkpoint selection. No new full training run is required to inspect the saved aggregate evidence.

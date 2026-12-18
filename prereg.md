@@ -27,3 +27,5 @@ STRICT_COMPLETE is the provisional primary policy. Report recording availability
 
 ## Session 6 methodology note | DRAFT
 Prospective candidate for RQ1 is common-trained, common-evaluated device minus paired reference on matched recordings. The physical band must come from independent calibration before outcome review. Report source restriction, mismatch, acquisition and interaction contrasts separately. Use direct subject probabilities for observable ties, stable log-domain probability aggregation for loss and a separately labeled ordering sensitivity. The historical inverse-logit score bound is excluded from the new direct probability contrast. Treat fold-conditional intervals as descriptive. No empirical protocol, endpoint, threshold or analysis population is frozen.
+
+## Session 7 | DRAFT amendment for review\nPrespecify sorted paired resampling, training-role prevalence controls, observed probabilities and stable losses, reference response measurement and separate fixed-source and resource-budget designs. The 10,000-draw exploration is a numerical sensitivity check. No new clinical estimand or primary decision rule is frozen.

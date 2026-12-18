@@ -20,3 +20,6 @@ Separate the primary device comparison from target supervision and uncertainty a
 
 ## Session 6 | controlled synthetic study
 Preserve legacy probabilities and score metrics. Report direct probability ranks and stable log-domain means separately. Evaluate one training-only alternative scale floor and retain the baseline. Version paired acquisition preprocessing in schema 5. Keep common/common device minus reference as a candidate pending physical band review. Cycle through distinct training windows before repeats, holding draws per subject fixed. Keep secondary corruption and adaptation checks bounded to cached MFCC inputs.
+
+## Session 7
+Sort paired keys before bootstrap. Report source-prevalence skill, class denominators and direct probability ranking separately. Keep the original digital input beside the simulated reference. Treat weighting, nested thresholds, exposure gates, code-span flags and fixed-source adaptation as exploratory controls. Preserve historical cohorts and reports.

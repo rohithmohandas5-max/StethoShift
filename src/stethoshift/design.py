@@ -77,7 +77,7 @@ def assign(
         roles.update(dict.fromkeys(ids[:n], "locked"))
         dev = ids[n:]
         random.Random(seed + cls).shuffle(dev)
-        test = set(dev[plan["fold"] :: plan["folds"]])
+        test = dev[plan["fold"] :: plan["folds"]]
         if len(test) != plan["test"][cls]:
             raise ValueError("Fold mismatch")
         roles.update(dict.fromkeys(test, "test"))

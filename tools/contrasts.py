@@ -34,7 +34,7 @@ def compare(y, fold, prob, weights, seed, reps=500):
     )
 
 
-def contrasts(rows, c):
+def contrasts(rows, c, reps=500, primary=False):
     splits = list(w.splits(c))
     y = splits[0][2]
     assignment = {s: i for i, r, _ in splits for s in r if r[s] == "test"}
@@ -45,6 +45,17 @@ def contrasts(rows, c):
             continue
 
         def pair(label, *devices, model=model, seed=seed, method=method):
+            if primary and (
+                model.endswith("-full")
+                or method != "A0"
+                or label
+                not in {
+                    "phone_minus_reference",
+                    "electret_minus_reference",
+                    "coupled_minus_reference",
+                }
+            ):
+                return
             tables = [
                 rows[f"{model}/{seed}/{dev}/{method}"]
                 if dev != "matched_full"
@@ -57,7 +68,11 @@ def contrasts(rows, c):
                 for t in tables
             ):
                 raise ValueError("Unpaired roles")
-            ids = [s for s in assignment if all(t[s]["p"] is not None for t in tables)]
+            ids = [
+                s
+                for s in sorted(assignment)
+                if all(t[s]["p"] is not None for t in tables)
+            ]
             weights = [1, -1] if len(tables) == 2 else [1, -1, -1, 1]
             values = np.array([[t[s]["p"] for t in tables] for s in ids]).reshape(
                 -1, len(tables)
@@ -71,6 +86,7 @@ def contrasts(rows, c):
                     values,
                     weights,
                     c["bootstrap"],
+                    reps,
                 ),
             )
 
@@ -118,8 +134,15 @@ def main(uid):
     rows = json.loads((d / "predictions.json").read_bytes())
     result = contrasts(rows, reg["configuration"])
     w.dump(
-        Path("logs") / ("contrasts-" + uid + ".json"),
-        dict(population="SYNTHETIC", identity=reg["identity"], contrasts=result),
+        Path("logs") / ("contrasts-v2-" + uid + ".json"),
+        dict(
+            population="SYNTHETIC",
+            identity=reg["identity"],
+            version=2,
+            reps=500,
+            contrasts=result,
+            primary_10000=contrasts(rows, reg["configuration"], 10000, True),
+        ),
     )
     print(len(result), "matched contrasts")
 

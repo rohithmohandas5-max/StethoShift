@@ -24,3 +24,5 @@ Reproduced deletion and digital copy failures. Local WAVE_DEVELOPMENT at 7ca1f1f
 Session 5 recovery. Revalidated 57 original tests and verified the complete saved primary and loopback jobs. Added missingness, balanced selection and gain checks. Final 63 passed. See docs/research/GITHUB_RESEARCH_AUDIT.md for provenance and docs/research/SESSION5_VALIDATION.md for recovered measurements.
 
 Session 6 | Five-fold paired matrix at bdf8772 verified 58 artifacts and 7840 subject predictions. Matched phone probes still predicted one class. Full-to-common collapse also occurs without acquisition. Retain the negative adaptation and conditional coverage findings. See docs/research/SESSION6_VALIDATION.md.
+
+Session 7. Corrected hash-sensitive intervals with unchanged AUROC points. Reference filter alone raised mean MFCC probability by .147315. All main phone probes lost to source prevalence. Conditional acceptance remained zero. See docs/research/SESSION7_VALIDATION.md.

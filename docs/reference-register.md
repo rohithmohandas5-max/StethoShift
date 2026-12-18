@@ -8,3 +8,5 @@
 Session 2, 17 Dec 2026. See docs/research/DATA_LICENCE_MATRIX.md for CC FAQ and legal scope, DATASET_RECONCILIATION.md for VERIFIED release annotations including the MVP explanation and ENCODER_FEASIBILITY.md for PARTIALLY_VERIFIED source inspection. Hardware component ratings are provisional until the exact board and supplier are confirmed.
 
 18 December 2026. [GitHub revision and licence audit](research/GITHUB_RESEARCH_AUDIT.md), [paired replay and device robustness precedents](research/PRIOR_ART_COMPARISON.md), [OPERA model metadata](https://huggingface.co/evelyn0414/OPERA/tree/main) and [SmartElex board sheet](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/09/SmartElex-PAM8403-5V-Two-Channel-Stereo-Mini-Class-D-Audio-Amplifier.pdf), speaker outputs on page 3. Component identity still requires physical inspection.
+
+Session 7, 18 December 2026. See [method checks](research/GITHUB_RESEARCH_AUDIT.md) for verified repository revisions, titles, publications, licence scope and actions on acquisition, calibration, adaptation and digital audio.

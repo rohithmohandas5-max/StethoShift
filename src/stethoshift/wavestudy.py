@@ -56,6 +56,7 @@ def rotation(lengths, order, index):
 
 
 def splits(c):
+    exposure_epoch(c)
     if "matrix" in c and (
         c["matrix"] != 2
         or c.get("family") != "A"
@@ -159,7 +160,20 @@ def net(name):
     return models.TinyCNN() if name == "TinyCNN" else neural.PCGCNN()
 
 
+def exposure_epoch(c):
+    if not c.get("require_exposure"):
+        return 1
+    if not (c.get("matrix") == 2 and c.get("research_training")):
+        raise ValueError("Exposure needs matrix v2 research training")
+    n = 1 if c["mode"] == "single" else c["sites"] * c["positions"]
+    batch = c.get("windows_per_subject", 4)
+    if batch <= 0 or n < 1 or c["epochs"] * batch < n:
+        raise ValueError("Insufficient recording exposure budget")
+    return (n + batch - 1) // batch
+
+
 def train(folder, roles, labels, c, name, seed, output):
+    first = exposure_epoch(c)
     torch.manual_seed(seed)
     m = net(name)
     opt = torch.optim.AdamW(m.parameters(), lr=0.003)
@@ -275,7 +289,29 @@ def train(folder, roles, labels, c, name, seed, output):
                         for k, n in lens.items()
                     },
                 )
+        if c.get("require_exposure"):
+            expected = 1 if c["mode"] == "single" else c["sites"] * c["positions"]
+            for s, role in roles.items():
+                if role not in ("head", "validation"):
+                    continue
+                if (
+                    s not in available
+                    or len(available[s]) != expected
+                    or min(available[s].values()) < 1
+                ):
+                    raise ValueError("Missing required recording")
+                if role == "validation" and len(coverage[s]) != sum(
+                    available[s].values()
+                ):
+                    raise ValueError("Incomplete validation")
+            values["eligible"] = epoch + 1 >= first and all(
+                z["recordings"] == expected for z in values["coverage"].values()
+            )
         history.append(values)
+        if not values.get("eligible", True):
+            continue
+        if not np.isfinite(values["validation"]):
+            raise ValueError("Invalid validation loss")
         if values["validation"] < best:
             best = values["validation"]
             best_epoch = epoch
@@ -284,6 +320,8 @@ def train(folder, roles, labels, c, name, seed, output):
             tmp.replace(output)
         elif epoch - best_epoch >= 2:
             break
+    if not np.isfinite(best):
+        raise ValueError("No eligible checkpoint")
     if c.get("matrix"):
         history[best_epoch]["selected"] = True
     loaded = net(name)
@@ -339,7 +377,7 @@ def embeddings(folder, subjects, c, m, name, cache):
     return output
 
 
-def evaluate(features, roles, labels, c, ids, native=None):
+def evaluate(features, roles, labels, c, ids, native=None, *, subset=None):
     features, _ = completeness.reconcile(features, c, labels, roles)
 
     def group(role):
@@ -362,7 +400,19 @@ def evaluate(features, roles, labels, c, ids, native=None):
         return all(not reason for _, _, _, reason, _ in features[d, s])
 
     family = c.get("family", "D")
-    if family == "B" and not c.get("blind"):
+    if subset is not None:
+        if (
+            family != "B"
+            or c.get("blind")
+            or c["k"] not in (4, 10)
+            or len(subset) != c["k"]
+            or len(set(subset)) != len(subset)
+            or not set(subset) <= set(a)
+            or sum(labels[s] for s in subset) != c["k"] // 2
+        ):
+            raise ValueError("Invalid nested adaptation subset")
+        a = sorted(subset)
+    elif family == "B" and not c.get("blind"):
         pool = a
         from itertools import combinations, product
 

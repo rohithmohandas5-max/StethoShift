@@ -1,4 +1,4 @@
-# Session 6 • 18 December 2026
+# Session 7 • 18 December 2026
 
 **Synthetic software validation only.** The draft primary question concerns channel changes for the same replay source. No patient modelling, clinical evidence, physical captures, approved human study or frozen evaluation.
 
@@ -15,4 +15,10 @@ See [validation](research/SESSION5_VALIDATION.md), [research audit](research/GIT
 
 This source snapshot excludes operational records, personal metadata, correspondence, inputs, individual predictions and trained models. Earlier commit labels identify local experiments. No project licence has been granted.
 
-Windows regression suite with local metadata on 18 December 2026: 73 tests passed in 176.06 seconds with no skips. Ruff passed. On a fresh checkout the optional metadata test may skip. See the [unpowered lab visit checklist](hardware/LAB_VISIT_CHECKLIST.md).
+The historical Session 6 regression suite passed 73 tests in 176.06 seconds with local metadata. Ruff passed. On a fresh checkout the optional metadata test may skip. See the [unpowered lab visit checklist](hardware/LAB_VISIT_CHECKLIST.md).
+
+## Session 7 update
+
+[Current validation](research/SESSION7_VALIDATION.md) supersedes earlier interval estimates. Verified 78 local tests with no skips. Every phone probe scored worse than source prevalence on probability loss. Reference filtering alone shifted MFCC predictions substantially. TinyCNN learned easy generated classes but the realistic small fixture remained at chance. A one-fold fixed-source neural check and five-fold MFCC comparison used separate eligible source roles. Class-conditional acceptance was zero.
+
+Next prioritize independent reference measurement, signal-quality review and additional generated cohorts. See [reference characterization](hardware/REFERENCE_CHARACTERIZATION.md). No physical or clinical results are available.

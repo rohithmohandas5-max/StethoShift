@@ -32,3 +32,5 @@ P2 expected recording reconciliation, P5 pass matching and sweep analysis, P6 re
 Session 5 close. See docs/PROJECT_STATUS.md. Next investigate saturation on synthetic development and verify uneven site coverage. Pilot and genuine study gates remain open.
 
 Session 6 | Paired synthetic matrix, saturation reconstruction, coverage at selection and stopping, bounded MFCC adaptation and corruption checks executed. See docs/research/SESSION6_VALIDATION.md. Next inspect matched reference bias and the one-step PCM artifact before larger runs. All genuine study gates remain open.
+
+Session 7 completed synthetic statistical and reference audits. Next test reference sensitivity across additional generated cohorts, test quiet-signal controls and resolve laboratory access. No automatic large rehearsal.
