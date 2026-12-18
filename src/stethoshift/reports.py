@@ -16,7 +16,7 @@ def read(folder):
     ):
         raise ValueError("Unsupported, invalidated or incomplete run")
     version = r.get("schema", 1 if legacy else 2)
-    if version not in ((1,) if legacy else (2, 3, 4)):
+    if version not in ((1,) if legacy else (2, 3, 4, 5)):
         raise ValueError("Unknown schema")
     if not legacy:
 
@@ -52,7 +52,11 @@ def read(folder):
                     if x.get("resolution", {}).get("rank") == x["n"]
                 }
             )
-        if version == 4 and r["acquisition"] != "DIGITAL_SYNTHETIC":
+        if version == 5:
+            if r["configuration"].get("matrix") != 2:
+                raise ValueError("Matrix version mismatch")
+            r["conditions"] = verified("conditions.json")
+        if version in (4, 5) and r["acquisition"] != "DIGITAL_SYNTHETIC":
             raise ValueError("Unexpected acquisition")
         if version == 2 and any("system" not in m for m in r["metrics"].values()):
             predictions = verified("predictions.json")

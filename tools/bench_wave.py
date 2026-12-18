@@ -13,6 +13,12 @@ from stethoshift import wavestudy as w
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--matrix", action="store_true")
+    parser.add_argument("--resume")
+    args = parser.parse_args()
     w.torch.set_num_threads(2)
     w.resources.preflight(2)
     times = Counter()
@@ -58,7 +64,19 @@ def main():
         dirty=bool(subprocess.check_output(["git", "status", "--porcelain"])),
     )
     try:
-        r = w.run(w.config("WAVE_DEVELOPMENT"), (42,))
+        c = w.config("WAVE_DEVELOPMENT")
+        if args.matrix:
+            c.update(family="A", research_training=True, matrix=2)
+        _, roles, labels = next(w.splits(c))
+        expected = list(w.completeness.schedule(c, labels, roles))
+        if len(expected) != 294 * len(w.wav.conditions(c)) or len(
+            {(z["source"], z["device"]) for z in expected}
+        ) != len(expected):
+            raise ValueError("Check development schedule")
+        r = w.run(c, (42,), args.resume)
+        if "verified" in r:
+            print(json.dumps(r))
+            return
     finally:
         stop.set()
     path = Path("results") / ("SYNTHETIC-" + r.pop("run"))
@@ -80,6 +98,8 @@ def main():
                 population="SYNTHETIC",
                 commit=reg["commit"],
                 profile=reg["profile"],
+                run=path.name,
+                expected=len(expected),
                 environment=env,
                 seconds=times,
                 calls=calls,

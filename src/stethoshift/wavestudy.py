@@ -41,7 +41,30 @@ def config(profile):
     )
 
 
+def rotation(lengths, order, index):
+    """One visit per active recording per round, repeat only after exhaustion."""
+    if not lengths or min(lengths.values()) < 1 or index < 0:
+        raise ValueError("Empty recording or invalid draw")
+    index %= sum(lengths.values())
+    for j in range(max(lengths.values())):
+        for key in order:
+            if j < lengths[key]:
+                if not index:
+                    return str(key), j
+                index -= 1
+    raise ValueError("Incomplete order")
+
+
 def splits(c):
+    if "matrix" in c and (
+        c["matrix"] != 2
+        or c.get("family") != "A"
+        or c["band"] != [60, 700]
+        or c["sr"] != 4000
+        or c.get("windows_per_subject", 4) < 1
+        or len(c["cutoffs"]) != 3
+    ):
+        raise ValueError("Invalid controlled matrix configuration")
     labels = simulation.cohort(c)
     counts = tuple(list(labels.values()).count(i) for i in [0, 1])
     family = c.get("family", "D")
@@ -144,6 +167,8 @@ def train(folder, roles, labels, c, name, seed, output):
 
     research = c.get("research_training", False)
     coverage = defaultdict(set)
+    available = {}
+    draws = defaultdict(int)
     count = [
         sum(r == "head" and labels[s] == i for s, r in roles.items()) for i in (0, 1)
     ]
@@ -165,10 +190,16 @@ def train(folder, roles, labels, c, name, seed, output):
                 if research:
                     n = c.get("windows_per_subject", 4)
                     order = wav.rng(c["augmentation"], s).permutation(sorted(keys))
+                    if c.get("matrix"):
+                        available[s] = {k: len(file[k]) for k in keys}
                     for index in range(epoch * n, (epoch + 1) * n):
-                        k = order[index % len(order)]
+                        if c.get("matrix"):
+                            k, j = rotation(available[s], order, index)
+                            draws[s] += 1
+                        else:
+                            k = order[index % len(order)]
+                            j = index // len(order) % len(file[k])
                         a = file[k]
-                        j = index // len(order) % len(a)
                         coverage[s].add((str(k), j))
                         yield a[j], labels[s]
                 else:
@@ -195,6 +226,9 @@ def train(folder, roles, labels, c, name, seed, output):
                         [m(batch).flatten().sigmoid() for batch in a.split(c["batch"])]
                     ).tolist()
                     recordings.append(Recording(s, d, site, src, j, 1, tuple(p)))
+                    if c.get("matrix"):
+                        available.setdefault(s, {})[k] = len(p)
+                        draws[s] += len(p)
                     coverage[s].update((k, i) for i in range(len(p)))
             prob = aggregate(recordings)[s, c.get("train_band", "common")]
             losses.append(-np.log(max(1e-12, prob if labels[s] else 1 - prob)))
@@ -232,6 +266,15 @@ def train(folder, roles, labels, c, name, seed, output):
             )
             for s, seen in coverage.items()
         }
+        if available:
+            for s, lens in available.items():
+                values["coverage"][s].update(
+                    draws=draws[s],
+                    by_site={
+                        k.split("|")[1]: [sum(key == k for key, j in coverage[s]), n]
+                        for k, n in lens.items()
+                    },
+                )
         history.append(values)
         if values["validation"] < best:
             best = values["validation"]
@@ -241,6 +284,8 @@ def train(folder, roles, labels, c, name, seed, output):
             tmp.replace(output)
         elif epoch - best_epoch >= 2:
             break
+    if c.get("matrix"):
+        history[best_epoch]["selected"] = True
     loaded = net(name)
     loaded.load_state_dict(torch.load(output, map_location="cpu", weights_only=True))
     return loaded.eval(), history
@@ -345,7 +390,9 @@ def evaluate(features, roles, labels, c, ids, native=None):
 
     results = {}
     budgets = {}
-    for d in simulation.CHANNELS:
+    for d in wav.conditions(c) if c.get("matrix") else simulation.CHANNELS:
+        if d == "aug":
+            continue
         methods = {"A0": (d, head, None)}
         if native is not None:
             methods["native"] = (d, native, None)
@@ -543,7 +590,12 @@ def summarize(path, c, labels, ids, rows, budgets):
                 missing=flow["missing"],
             )
         )
-        control = "reference/" + method if method in ("A0", "native") else d + "/A0"
+        reference = (
+            "reference_full/"
+            if c.get("matrix") and wav.describe(d, c)["preprocessing"] == "full"
+            else "reference/"
+        )
+        control = reference + method if method in ("A0", "native") else d + "/A0"
         other = rows[f"{model}/{seed}/{control}"]
         match = [
             s for s in ids if table[s]["p"] is not None and other[s]["p"] is not None
@@ -670,7 +722,7 @@ def run(c, seeds=(42,), resume=None):
     else:
         path.mkdir(parents=True)
     info = dict(
-        schema=4,
+        schema=5 if c.get("matrix") else 4,
         environment=env,
         dirty=bool(subprocess.check_output(["git", "status", "--porcelain"])),
         identity=ident,
@@ -690,6 +742,11 @@ def run(c, seeds=(42,), resume=None):
     dump(meta, info)
     try:
         folds = list(splits(c))
+        if c.get("matrix"):
+            dump(
+                path / "conditions.json",
+                {d: wav.describe(d, c) for d in wav.conditions(c) if d != "aug"},
+            )
         folder = path / "mel"
         folder.mkdir(exist_ok=True)
         _, initial, labels = folds[0]

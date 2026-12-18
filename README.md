@@ -105,3 +105,24 @@ Expect 51.6 seconds at 48 kHz, a sweep and two clips, zero retries and REVIEW du
 The repository contains no patient audio, subject tables, trained weights or approvals. The [licence review](docs/research/DATA_LICENCE_MATRIX.md) covers BMD-HS separately. The pinned dataset uses CC BY-NC-ND 4.0. Keep derived audio private. No project-wide open-source licence has been selected. Retain dependency notices, cite original publications and follow institutional disclosure requirements.
 
 Synthetic channel filters cannot establish physical response or clinical performance. Source collection environment can confound labels. Small class counts limit calibration, coverage and precision. The [preregistration](prereg.md) remains a draft.
+
+## Session 6 | paired bandwidth experiment
+
+Use the existing Windows environment. From PowerShell run one job at a time. The benchmark wrapper includes a prospective 4,998-row schedule check and stage timing. Both options below train the same single-seed controlled design. Choose one.
+
+~~~powershell
+.\run.cmd wave --profile WAVE_DEVELOPMENT --family A --research-training --matrix --seed 42
+cmd.exe /c "call local.cmd && .venv\Scripts\python tools/bench_wave.py --matrix"
+~~~
+
+For recovery append --resume HEX to the original command, with the 32-digit results folder suffix. Keep code, configuration and environment stable. The standalone command omits default-valued options from the benchmark configuration differently, so their resume identities differ. The historical profile without --matrix remains available for regression.
+
+For a complete benchmark, replace HEX in these file-only commands. Keep original mel and embedding caches for diagnostic replay. The first command can also read complete single-session Family A schema 4 runs. The others require schema 5.
+
+~~~powershell
+cmd.exe /c "call local.cmd && .venv\Scripts\python tools/diagnose.py HEX"
+cmd.exe /c "call local.cmd && .venv\Scripts\python tools/contrasts.py HEX"
+cmd.exe /c "call local.cmd && .venv\Scripts\python tools/secondary.py HEX"
+~~~
+
+Reports live under logs with the run suffix. They leave the original registry and results unchanged. Read [Session 6](docs/research/SESSION6_VALIDATION.md), [saturation analysis](docs/research/SATURATION_ANALYSIS.md), [band controls](docs/research/BANDWIDTH_CONTROLS.md) and the [lab checklist](docs/hardware/LAB_VISIT_CHECKLIST.md).

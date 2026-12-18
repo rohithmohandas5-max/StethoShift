@@ -125,22 +125,48 @@ def records(row, label, c, eq):
             )
 
 
+def conditions(c):
+    devices = (*CHANNELS, "aug", *(d + "_eq" for d in CHANNELS[3:]))
+    if c.get("matrix") == 2:
+        return (
+            *devices,
+            *(d + "_full" for d in devices if d not in ("common", "full", "aug")),
+        )
+    return devices
+
+
+def describe(d, c):
+    band = "full" if d == "full" or d.endswith("_full") else "common"
+    channel = (
+        "original"
+        if d in ("common", "full")
+        else d.removesuffix("_full").removesuffix("_eq")
+    )
+    return dict(
+        channel=channel,
+        preprocessing=band,
+        hz=[25, 1000] if band == "full" else c["band"],
+        equalized="_eq" in d,
+    )
+
+
 def extract(row, label, c, eq):
     for d, j, z in records(row, label, c, eq):
-        if z is None:
-            yield d, j, None, "missing"
-            continue
-        try:
-            x = pcm(z, c["sr"])
-            w = audio.windows(
-                x,
-                c["sr"],
-                band=(25, 1000) if d == "full" else c["band"],
-                stride=c["stride"],
-            )
-            yield d, j, np.stack([audio.logmel(part) for part in w]), ""
-        except ValueError as e:
-            yield d, j, None, str(e)
+        variants = [d]
+        if c.get("matrix") == 2 and d not in ("common", "full", "aug"):
+            variants.append(d + "_full")
+        for key in variants:
+            if z is None:
+                yield key, j, None, "missing"
+                continue
+            try:
+                x = pcm(z, c["sr"])
+                w = audio.windows(
+                    x, c["sr"], band=describe(key, c)["hz"], stride=c["stride"]
+                )
+                yield key, j, np.stack([audio.logmel(part) for part in w]), ""
+            except ValueError as e:
+                yield key, j, None, str(e)
 
 
 def recovery(c):

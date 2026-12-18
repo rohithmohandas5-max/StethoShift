@@ -10,7 +10,7 @@ DEVICES = (*CHANNELS, "aug", *(d + "_eq" for d in CHANNELS[3:]))
 
 def schedule(c, labels, roles):
     for row in wav.manifest(c, labels, roles):
-        for d in DEVICES:
+        for d in wav.conditions(c):
             sessions = (
                 1
                 if d in ("aug", "common", "full") or c["mode"] == "single"
@@ -28,6 +28,7 @@ def schedule(c, labels, roles):
                     pass_id=f"digital-{j}",
                     required=True,
                     expected_take=1,
+                    **(wav.describe(d, c) if c.get("matrix") == 2 else {}),
                 )
 
 

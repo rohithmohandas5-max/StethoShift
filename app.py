@@ -20,7 +20,12 @@ with tab:
         st.caption(
             f"{r.get('backend', 'legacy')} | {r.get('acquisition', 'synthetic simulation')} | Seeds {r.get('seeds', [r['seed']])} | {r.get('identity', r.get('config_hash', ''))}"
         )
-        if r.get("schema") == 4:
+        if r.get("schema") == 5:
+            st.caption(
+                "Paired bandwidth matrix v2 | -full model suffix denotes full training. Other models use common training."
+            )
+            st.dataframe([dict(condition=k, **v) for k, v in r["conditions"].items()])
+        if r.get("schema") in (4, 5):
             config = r["configuration"]
             st.caption(
                 f"Waveform family {config.get('family', 'D')} | {config.get('missingness', 'STRICT_COMPLETE')} | Inner subject validation {config.get('research_training', False)}"

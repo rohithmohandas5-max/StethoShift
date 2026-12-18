@@ -54,6 +54,7 @@ def main():
     )
     p.add_argument("--minimum-records", type=int, default=0)
     p.add_argument("--conditional", action="store_true")
+    p.add_argument("--matrix", action="store_true")
     p.add_argument("--research-training", action="store_true")
     args = p.parse_args()
     cmd = args.command
@@ -131,6 +132,8 @@ def main():
             conditional=args.conditional,
             research_training=args.research_training,
         )
+        if args.matrix:
+            c["matrix"] = 2
         return wavestudy.run(
             c, (42, 73, 101) if args.repeat else (args.seed or 42,), args.resume
         )

@@ -30,3 +30,5 @@ P2 staged duplicate screening tested on fixtures. P5 digital pilot verified, phy
 P2 expected recording reconciliation, P5 pass matching and sweep analysis, P6 repeated waveform selection, P7 independent waveform uncertainty and P8 separate families verified synthetically. Windows baseline measured. P9 reader recognizes new warnings. P10 awaits equipment and staff inspection. P11 remains closed. Next validate physical synthetic captures after clearance, run larger substudies separately after resource checks, audit missingness and cross-platform tolerances. All readiness gates still open.
 
 Session 5 close. See docs/PROJECT_STATUS.md. Next investigate saturation on synthetic development and verify uneven site coverage. Pilot and genuine study gates remain open.
+
+Session 6 | Paired synthetic matrix, saturation reconstruction, coverage at selection and stopping, bounded MFCC adaptation and corruption checks executed. See docs/research/SESSION6_VALIDATION.md. Next inspect matched reference bias and the one-step PCM artifact before larger runs. All genuine study gates remain open.
