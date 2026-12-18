@@ -54,8 +54,8 @@ def pcm(x, sr):
 
 def source(row, label, c):
     sr = c["sr"]
-    a = rng(c["simulation"], row["subject"])
-    b = rng(c["simulation"], row["source"])
+    a = rng(c.get("latent_seed", c["simulation"]), row["subject"])
+    b = rng(c.get("record_seed", c["simulation"]), row["source"])
     t = np.arange(round(row["seconds"] * sr)) / sr
     phase = t * a.uniform(0.92, 1.46) % 1
 
@@ -67,7 +67,7 @@ def source(row, label, c):
         * (pulse(0.12, 0.04) + 0.65 * pulse(0.47, 0.035))
         * np.sin(2 * np.pi * t * (a.uniform(70, 125) + row["location"] * 4))
     )
-    latent = a.normal(0, 0.8) + 0.65 * label
+    latent = a.normal(0, 0.8) + c.get("latent_shift", 0.65) * label
     murmur = signal.sosfilt(
         signal.butter(3, [125, 325], fs=sr, btype="bandpass", output="sos"),
         b.standard_normal(len(t)),
@@ -75,7 +75,7 @@ def source(row, label, c):
     x = (
         beat
         + (0.03 + 0.022 * np.tanh(latent)) * pulse(0.29, 0.12) * murmur
-        + b.normal(0, 0.003, len(t))
+        + b.normal(0, c.get("background_sd", 0.003), len(t))
     )
     x *= 1 + 0.07 * row["position"] + b.uniform(-0.08, 0.08)
     return pcm(x, sr)
@@ -104,7 +104,7 @@ def records(row, label, c, eq):
     r = rng(c["augmentation"], row["source"])
     yield "aug", 0, response(x, sr, r.uniform(220, 620)) + r.normal(0, 0.003, len(x))
     for j in range(c["sessions"] if c["mode"] != "single" else 1):
-        r = rng(c["simulation"], row["source"], j)
+        r = rng(c.get("channel_seed", c["simulation"]), row["source"], j)
         ref = signal.lfilter([0.84, 0.16], [1], x) * r.uniform(0.95, 1.05)
         yield "reference", j, ref
         for d, cut in zip(CHANNELS[3:], c["cutoffs"]):

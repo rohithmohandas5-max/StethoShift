@@ -8,7 +8,7 @@ from math import gcd
 import numpy as np
 import soundfile as sf
 from scipy import signal
-from . import rig, audio, resources, passes
+from . import rig, audio, resources, passes, pcm
 
 
 from .wavsource import sha
@@ -180,10 +180,12 @@ def ingest(
             or not 4000 <= f.samplerate <= 96000
         ):
             raise ValueError("Use mono WAV under 180 s")
+        subtype = f.subtype
         rate = f.samplerate
         y = f.read(dtype="float32")
     if not np.isfinite(y).all():
         raise ValueError("Invalid audio")
+    quality_input = pcm.inspect(y, subtype)
     raw_clip = float(np.mean(abs(y) >= 0.999))
     g = gcd(rate, sr)
     raw = y
@@ -197,6 +199,7 @@ def ingest(
         take=take,
         population="SYNTHETIC",
         input_rate=rate,
+        input_quality=quality_input,
         clip_fraction=raw_clip,
         acquisition="DIGITAL_SYNTHETIC"
         if digital or device == "simulation"
@@ -208,8 +211,19 @@ def ingest(
     )
     report.update(source_type="SYNTHETIC", qualified=False)
     physical = report["acquisition"] == "PHYSICAL_SYNTHETIC_SOURCE"
+    if physical and manifest.get("mock"):
+        report["acquisition"] = "MOCK_SYNTHETIC_FILE"
+    if (
+        physical
+        and isinstance(meta, dict)
+        and meta.get("acquisition", "PHYSICAL_SYNTHETIC_SOURCE")
+        != report["acquisition"]
+    ):
+        raise ValueError("Only synthetic-source pilot declarations are allowed")
     if physical:
         warnings = passes.archive(folder, file, out, report, raw, rate, meta, reference)
+        if quality_input["state"] != "no_flag":
+            warnings.append("Input QC " + quality_input["state"])
         report.update(complete=False, warnings=warnings, pilot_status="REVIEW")
         passes.save(out / "qc.json", report)
         if any("copy" in v or "Duplicate" in v for v in warnings):
@@ -245,6 +259,11 @@ def ingest(
                 for prev in folder.glob("*/qc.json"):
                     if (
                         json.loads(prev.read_text()).get("complete")
+                        and passes.compatible(
+                            meta,
+                            json.loads(prev.read_text()).get("declaration"),
+                            device,
+                        )
                         and json.loads(prev.read_text()).get("acquisition")
                         == report["acquisition"]
                         and json.loads(prev.read_text())["device"] == device

@@ -1,5 +1,10 @@
-# Session 7 • 18 December 2026
+# Session 8A | synthetic laboratory preparation
 
+[Current validation](research/SESSION8A_VALIDATION.md) covers 24 generated MFCC experiments, matched TinyCNN exposure and an isolated 48 kHz file rehearsal. The original filter shift replicated but the direction reversed in four of ten new waveform realizations. The mean phone Brier remained worse than training prevalence. Exposure improved recording coverage without resolving phone decision bias.
+
+The acquisition report now accounts for every reference and separates repeated measurements from remounts. Eleven mock passes completed after recovery. No real measurements. Staff inspection and borrowing remain necessary. Begin with [equipment intake](hardware/EQUIPMENT_INTAKE.md) and [operator workflow](hardware/STUDENT_OPERATOR_GUIDE.md). Study design remains [draft](research/PROTOCOL_DECISIONS.md). No patient or volunteer workflow enabled.
+
+## Historical status
 **Synthetic software validation only.** The draft primary question concerns channel changes for the same replay source. No patient modelling, clinical evidence, physical captures, approved human study or frozen evaluation.
 
 Five-fold Family A development completed for MFCC, TinyCNN and PCGCNN with 49 generated subjects, 294 recordings, 4998 scheduled observations and 160 prediction series. All 20 checkpoints reloaded. Matched common preprocessing removed exact phone saturation but all A0 phone decisions remained positive. Bounded MFCC adaptation and uncertainty tests exposed poor supervised performance and zero class-conditional acceptance. The file-only 48 kHz two-clip pilot segmented successfully and requires review because it lacks an independent reference.

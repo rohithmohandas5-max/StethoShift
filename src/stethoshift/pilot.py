@@ -97,9 +97,62 @@ def diagnostics(folder, out, manifest, report, y):
     )
 
 
+def inspect_file(file):
+    if not file.is_file():
+        raise ValueError("Missing capture. Copy the original mono WAV into this batch.")
+    with sf.SoundFile(file) as f:
+        if (
+            f.format != "WAV"
+            or f.channels != 1
+            or f.subtype not in ("PCM_16", "PCM_24", "PCM_32", "FLOAT", "DOUBLE")
+        ):
+            raise ValueError("Use a mono PCM or float WAV, without compression")
+        if not 4000 <= f.samplerate <= 96000 or not 0 < f.frames <= 180 * f.samplerate:
+            raise ValueError("Use 4 to 96 kHz, duration up to 180 seconds")
+        return dict(
+            rate=f.samplerate,
+            seconds=f.frames / f.samplerate,
+            subtype=f.subtype,
+            quality=ac.pcm.inspect(f.read(dtype="float32"), f.subtype),
+        )
+
+
+def export(folder):
+    groups = ac.passes.session(folder)
+    r = json.loads((folder / "passes.json").read_text())
+    report = dict(
+        source="SYNTHETIC",
+        acquisition_types=sorted({t["acquisition"] for t in r["attempts"]}),
+        manual_review=True,
+        passes=len(groups),
+        complete=sum(g["complete"] for g in groups.values()),
+        failed_takes=sum(
+            not t.get("qualified")
+            for t in r["attempts"]
+            if t["acquisition"] != "DIGITAL_SYNTHETIC"
+        ),
+        profiles=[
+            dict(
+                candidate_hz=r["candidate_hz"][k],
+                issues=len(v["issues"]),
+                channels={
+                    d: {a: b for a, b in c.items() if a != "links"}
+                    for d, c in v["channels"].items()
+                },
+            )
+            for k, v in r["calibration"].items()
+        ],
+    )
+    ac.passes.save(folder / "engineering.json", report)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["prepare", "loopback", "import", "report"])
+    parser.add_argument(
+        "action",
+        choices=["prepare", "loopback", "import", "report", "validate", "references"],
+    )
     parser.add_argument("--pass-file", default="pass.json")
     parser.add_argument("--reference")
     parser.add_argument("--batch")
@@ -111,6 +164,15 @@ def main():
     resources.preflight(0.6)
     if args.action == "prepare":
         folder, duration = playlist(args.order)
+        template = json.loads(Path("configs/pass.example.json").read_text())
+        template.update(
+            batch=folder.name,
+            acquisition="PHYSICAL_SYNTHETIC_SOURCE",
+            fixture="",
+            reference_placement="",
+        )
+        ac.passes.save(folder / "pass.json", template)
+        print(folder / "playlist.wav", folder / "pass.json")
         print(
             folder,
             duration,
@@ -120,15 +182,32 @@ def main():
     if not args.batch or uuid.UUID(args.batch).hex != args.batch:
         parser.error("Specify --batch with generated ID")
     folder = Path("data/replay") / args.batch
-    if not json.loads((folder / "manifest.json").read_text()).get("pilot"):
+    manifest = json.loads((folder / "manifest.json").read_text())
+    if (
+        manifest.get("mock")
+        or manifest.get("population") != "SYNTHETIC"
+        or not manifest.get("pilot")
+    ):
         parser.error("Use a pilot batch")
     if args.action == "report":
-        print(json.dumps(ac.passes.session(folder), indent=2))
+        print(json.dumps(export(folder), indent=2))
+        print(folder / "session.md", folder / "engineering.json")
+        return
+    if args.action == "references":
+        for t in ac.passes.history(folder):
+            if t["device"] == "reference" and t.get("qualified"):
+                m = t["declaration"]
+                print(m["session"], m["pass_id"], m["placement"], t["take"])
         return
     device = "simulation" if args.action == "loopback" else args.device
     if not device:
         parser.error("Select --device")
     file = folder / ("playlist.wav" if device == "simulation" else device + ".wav")
+    if file.resolve().parent != folder.resolve():
+        parser.error("Stage the file inside this batch")
+    if args.action == "validate":
+        print(json.dumps(inspect_file(file), indent=2))
+        return
     meta = None
     if device != "simulation":
         p = folder / args.pass_file
@@ -138,11 +217,43 @@ def main():
             or not p.is_file()
         ):
             parser.error("Add pass.json inside batch using configs/pass.example.json")
-        meta = json.loads(p.read_text())
+        meta = json.loads(p.read_text(encoding="utf-8-sig"))
+        if (
+            not isinstance(meta, dict)
+            or not meta.get("physical")
+            or meta.get("acquisition") != "PHYSICAL_SYNTHETIC_SOURCE"
+        ):
+            parser.error(
+                "Physical synthetic-source declaration required. Other populations disabled."
+            )
+        if device != "reference" and not args.reference:
+            parser.error("Use references and supply the exact --reference take")
+        print(inspect_file(file))
     report = ac.ingest(folder, file, device, meta=meta, reference=args.reference)
     print(folder / report["take"])
-    print(json.dumps(report, indent=2))
+    print(
+        json.dumps(
+            {
+                k: v
+                for k, v in report.items()
+                if k
+                in (
+                    "take",
+                    "acquisition",
+                    "complete",
+                    "qualified",
+                    "warnings",
+                    "retry",
+                    "segments",
+                )
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, OSError, RuntimeError) as e:
+        raise SystemExit(f"Pilot stopped. Check batch, WAV and pass.json. {e}") from e

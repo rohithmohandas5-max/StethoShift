@@ -91,7 +91,7 @@ def splits(c):
         roles = design.assign(
             labels, plan, c["split"], c["selection"], lock_seed=c["lock"]
         )
-        r = wav.rng(c["selection"], plan["fold"])
+        r = wav.rng(c.get("inner_seed", c["selection"]), plan["fold"])
         for cls in (0, 1):
             pool = r.permutation(
                 sorted(s for s, v in roles.items() if v == "head" and labels[s] == cls)
@@ -193,7 +193,7 @@ def train(folder, roles, labels, c, name, seed, output):
         for s, v in roles.items():
             if v != role:
                 continue
-            r = wav.rng(c["augmentation"], epoch, s)
+            r = wav.rng(c.get("sampling_seed", c["augmentation"]), epoch, s)
             with np.load(folder / (s + ".npz"), allow_pickle=False) as file:
                 keys = [
                     k
@@ -203,7 +203,9 @@ def train(folder, roles, labels, c, name, seed, output):
                 ]
                 if research:
                     n = c.get("windows_per_subject", 4)
-                    order = wav.rng(c["augmentation"], s).permutation(sorted(keys))
+                    order = wav.rng(
+                        c.get("sampling_seed", c["augmentation"]), s
+                    ).permutation(sorted(keys))
                     if c.get("matrix"):
                         available[s] = {k: len(file[k]) for k in keys}
                     for index in range(epoch * n, (epoch + 1) * n):

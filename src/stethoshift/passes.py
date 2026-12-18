@@ -73,6 +73,13 @@ def archive(folder, file, out, report, y, rate, meta, reference):
             t["take"] == retry and not t.get("qualified") for t in prior
         ):
             warnings.append("Retry must identify a failed take in this batch")
+        if not isinstance(meta["recording_gain"], dict):
+            raise ValueError
+        for field in ("fixture", "reference_placement"):
+            if field in meta and (
+                not isinstance(meta[field], str) or not meta[field].strip()
+            ):
+                raise ValueError
         devices = set(meta["recording_gain"])
         if not all(
             isinstance(v, str) and v.strip() for v in meta["recording_gain"].values()
@@ -109,69 +116,201 @@ def archive(folder, file, out, report, y, rate, meta, reference):
         elif reference:
             warnings.append("Unexpected reference link")
     except (KeyError, TypeError, ValueError, AttributeError, FileNotFoundError):
-        warnings.append("Invalid or missing physical pass declaration")
+        warnings.append(
+            "Invalid or missing physical pass declaration. Check batch, ISO timestamp, nonempty gains and one S24 configuration."
+        )
     report["provenance_warnings"] = warnings
     return warnings
 
 
-def session(folder):
-    attempts = list(history(folder))
-    groups = {}
-    for t in attempts:
-        m = t.get("declaration")
-        if not t.get("qualified") or not m:
-            continue
-        if sha(folder / t["take"] / "original.wav") != t["capture_sha256"]:
-            raise ValueError("Changed archived capture")
-        key = json.dumps([m["session"], m["pass_id"]])
-        group = groups.setdefault(key, dict(configuration=m, takes={}, complete=False))
-        group["takes"][t["device"]] = t["take"]
-        group["complete"] = group["takes"].keys() == m["recording_gain"].keys()
+def compatible(a, b, device):
+    if a is None and b is None:
+        return True
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return False
+    return all(
+        a.get(k) == b.get(k)
+        for k in (
+            "session",
+            "role",
+            "configuration",
+            "phantom",
+            "fixture",
+            "playback_gain",
+        )
+    ) and a.get("recording_gain", {}).get(device) == b.get("recording_gain", {}).get(
+        device
+    )
+
+
+def aggregate(attempts, batch):
+    from collections import defaultdict, Counter
+    import numpy as np
     from .rig import candidate
 
+    by_pass = defaultdict(list)
+    for t in sorted(attempts, key=lambda x: json.dumps(x, sort_keys=True)):
+        m = t.get("declaration")
+        if t.get("qualified") and m:
+            by_pass[json.dumps([m["session"], m["pass_id"]])].append(t)
+    counts = Counter(t["take"] for rows in by_pass.values() for t in rows)
+    groups = {}
     profiles = {}
-    settings = {}
     conflicts = set()
-    for g in groups.values():
-        m = g["configuration"]
-        if not g["complete"] or m["role"] != "calibration":
-            continue
-        key = json.dumps(
-            [m["session"], m["phantom"], m["playback_gain"], m["configuration"]]
+    for k, rows in sorted(by_pass.items()):
+        m = rows[0]["declaration"]
+        same = all(t["declaration"] == m for t in rows)
+        devices = Counter(t["device"] for t in rows)
+        takes = {t["device"]: t["take"] for t in rows if devices[t["device"]] == 1}
+        valid = (
+            same
+            and len({t["acquisition"] for t in rows}) == 1
+            and set(devices) == set(m["recording_gain"])
+            and "reference" in takes
+            and len(devices) > 1
+            and all(
+                t.get("complete", False)
+                and counts[t["take"]] == 1
+                and devices[t["device"]] == 1
+                and t.get("batch", batch) == batch
+                and m.get("batch", batch) == batch
+                and (
+                    t["device"] == "reference"
+                    or t.get("reference_take") == takes["reference"]
+                )
+                for t in rows
+            )
         )
-        bank = profiles.setdefault(
-            key, {d: {} for d in ("direct", "electret", "coupled", "reference")}
-        )
-        for d, take in g["takes"].items():
-            gain = m["recording_gain"][d]
-            if settings.setdefault((key, d), gain) != gain:
-                conflicts.add(key)
-            t = next(row for row in attempts if row["take"] == take)
-            if t.get("thirds"):
-                bank[d].setdefault(m["placement"], t["thirds"])
-    bands = {
-        k: None
-        if k in conflicts
-        else candidate([list(v.values()) for v in bank.values()])
-        for k, bank in profiles.items()
-    }
+        groups[k] = dict(configuration=m if same else None, takes=takes, complete=valid)
+        for t in rows:
+            a = t["declaration"]
+            if a["role"] != "calibration":
+                continue
+            key = json.dumps(
+                [
+                    a["session"],
+                    a["phantom"],
+                    a["playback_gain"],
+                    a["configuration"],
+                    a.get("fixture"),
+                    t["acquisition"],
+                ]
+            )
+            entry = profiles.setdefault(
+                key, dict(rows=defaultdict(list), gains=defaultdict(set), issues=set())
+            )
+            d = t["device"]
+            entry["gains"][d].add(a["recording_gain"].get(d))
+            placement = (
+                a.get("reference_placement", a["placement"])
+                if d == "reference"
+                else a["placement"]
+            )
+            entry["rows"][d].append((placement, t, k))
+            if not valid:
+                entry["issues"].add("Incomplete or inconsistent pass " + k)
+    bands = {}
+    audit = {}
+    for key, entry in sorted(profiles.items()):
+        issues = entry["issues"]
+        if any(len(v) != 1 or None in v for v in entry["gains"].values()):
+            conflicts.add(key)
+            issues.add("Gain conflict")
+        bank = []
+        details = {}
+        grid = None
+        for d in ("reference", "direct", "electret", "coupled"):
+            rows = entry["rows"][d]
+            placements = {p for p, t, k in rows}
+            if len(placements) < 3 or not all(placements):
+                issues.add("Insufficient placements " + d)
+            series = []
+            for p, t, k in rows:
+                bins = t.get("thirds") or []
+                f = [v.get("center") for v in bins]
+                if "sweep_spacing_hz" in t and f != [
+                    1000 * 2 ** (i / 3) for i in range(-15, 2)
+                ]:
+                    issues.add("Missing sweep frequency bins " + d)
+                if grid is None:
+                    grid = f
+                if (
+                    not f
+                    or f != grid
+                    or any(
+                        not isinstance(v, (int, float)) or not np.isfinite(v) or v <= 0
+                        for v in f
+                    )
+                    or f != sorted(set(f))
+                    or any(
+                        not isinstance(b.get("relative"), (int, float))
+                        or not np.isfinite(b["relative"])
+                        or not isinstance(b.get("usable"), bool)
+                        for b in bins
+                    )
+                ):
+                    issues.add("Missing or incompatible bins " + d)
+                else:
+                    series.append(bins)
+            bank.append(series)
+            spread = (
+                np.ptp([[v["relative"] for v in b] for b in series], axis=0)
+                if series
+                else []
+            )
+            unstable = [hz for hz, r in zip(grid or [], spread) if r > 3]
+            if d == "reference" and unstable:
+                issues.add("Unstable reference")
+            details[d] = dict(
+                placements=len(placements),
+                observations=len(rows),
+                unstable_hz=unstable,
+                links=[
+                    dict(
+                        placement=p,
+                        take=t["take"],
+                        pass_key=k,
+                        reference=t.get("reference_take"),
+                    )
+                    for p, t, k in rows
+                ],
+            )
+        bands[key] = None if issues else candidate(bank)
+        audit[key] = dict(channels=details, issues=sorted(issues))
+    return groups, bands, sorted(conflicts), audit
+
+
+def session(folder):
+    attempts = sorted(history(folder), key=lambda t: json.dumps(t, sort_keys=True))
+    for t in attempts:
+        if (
+            t.get("qualified")
+            and sha(folder / t["take"] / "original.wav") != t["capture_sha256"]
+        ):
+            raise ValueError("Changed archived capture")
+    groups, bands, conflicts, audit = aggregate(attempts, folder.name)
     save(
         folder / "passes.json",
         dict(
             batch=folder.name,
             passes=groups,
+            calibration=audit,
             attempts=attempts,
             candidate_hz=bands,
             gain_conflicts=sorted(conflicts),
         ),
     )
     lines = [
-        "# Pilot audit | operator-declared physical captures",
+        "# Pilot audit | " + ", ".join(sorted({t["acquisition"] for t in attempts})),
         f"Provisional calibration bands in Hz {bands}. Missing or null requires more measurements or fixture review.",
         f"Recording gain conflicts requiring a new session: {sorted(conflicts)}",
         "",
         f"{len(groups)} passes with qualified takes. Verify mounting and pairing manually.",
     ]
+    for key, item in audit.items():
+        lines.append(
+            f"- {key} | {item['issues']} | references {item['channels']['reference']['observations']}"
+        )
     for key, g in groups.items():
         lines.append(f"- {key} | complete {g['complete']} | {g['takes']}")
     for t in attempts:

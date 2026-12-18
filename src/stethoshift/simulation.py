@@ -25,13 +25,16 @@ SCENARIOS = (
 
 
 def cohort(c):
-    rng = np.random.default_rng(731)
+    rng = np.random.default_rng(c.get("label_seed", 731))
     y = np.asarray(c["labels"] if "labels" in c else np.repeat([0, 1], c["counts"]))
     if y.ndim != 1 or not np.isin(y, [0, 1]).all():
         raise ValueError("binary labels required")
     if "labels" not in c:
         rng.shuffle(y)
-    return {digest(f"fixture/{i}".encode())[:16]: int(v) for i, v in enumerate(y)}
+    return {
+        digest(f"{c.get('namespace', 'fixture')}/{i}".encode())[:16]: int(v)
+        for i, v in enumerate(y)
+    }
 
 
 def generate(ids, labels, c, scenario):

@@ -34,3 +34,5 @@ Session 5 close. See docs/PROJECT_STATUS.md. Next investigate saturation on synt
 Session 6 | Paired synthetic matrix, saturation reconstruction, coverage at selection and stopping, bounded MFCC adaptation and corruption checks executed. See docs/research/SESSION6_VALIDATION.md. Next inspect matched reference bias and the one-step PCM artifact before larger runs. All genuine study gates remain open.
 
 Session 7 completed synthetic statistical and reference audits. Next test reference sensitivity across additional generated cohorts, test quiet-signal controls and resolve laboratory access. No automatic large rehearsal.
+
+Session 8A. Verified file-only pass integrity and common-band MFCC replication, generator controls, matched exposure training and isolated physical-pilot simulation. Next P10 unpowered lab intake, then separately cleared synthetic-only fixture checks. Preserve P11 restrictions and draft protocol. No real-data or hardware readiness claimed.

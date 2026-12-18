@@ -149,3 +149,15 @@ set MATRIX=HEX
 ~~~
 
 Replace HEX with the generated suffix. These tools write local reports under logs and require the original generated development mel and feature caches. The --tiny control trains only the first restricted fold and can reuse its own hashed weights on repeat. The optional --require-exposure flag for a future wave --matrix --family A --research-training run gates checkpoint selection. No new full training run is required to inspect the saved aggregate evidence.
+
+## Session 8A | laboratory transition
+Read [current status](docs/PROJECT_STATUS.md), [validation and replication commands](docs/research/SESSION8A_VALIDATION.md) and [the student operator guide](docs/hardware/STUDENT_OPERATOR_GUIDE.md). For file-only rehearsal in PowerShell use the following.
+
+```powershell
+.\run.cmd doctor
+.\pilot.cmd prepare --order 0
+.\pilot.cmd loopback --batch BATCHHEX
+.\pilot.cmd report --batch BATCHHEX
+```
+
+Replace BATCHHEX with the new batch folder name. Synthetic rehearsal opens no audio devices. Use the blank [equipment intake](docs/hardware/EQUIPMENT_INTAKE.csv) at the unpowered lab visit. Do not enable patient recording or evaluation.

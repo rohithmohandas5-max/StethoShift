@@ -26,3 +26,5 @@ Session 5 recovery. Revalidated 57 original tests and verified the complete save
 Session 6 | Five-fold paired matrix at bdf8772 verified 58 artifacts and 7840 subject predictions. Matched phone probes still predicted one class. Full-to-common collapse also occurs without acquisition. Retain the negative adaptation and conditional coverage findings. See docs/research/SESSION6_VALIDATION.md.
 
 Session 7. Corrected hash-sensitive intervals with unchanged AUROC points. Reference filter alone raised mean MFCC probability by .147315. All main phone probes lost to source prevalence. Conditional acceptance remained zero. See docs/research/SESSION7_VALIDATION.md.
+
+Session 8A. Reproduced the order-dependent calibration defect and corrected all-pass reporting. Five audited and ten fresh MFCC waveform seeds, nine controlled variants, an additional post-hoc no-signal permutation check, eleven prospective TinyCNN fits and mock file-only acquisition completed. See docs/research/SESSION8A_VALIDATION.md. The fresh mean filter shift was close to zero despite a large positive original shift. No clinical evidence or physical measurements.
