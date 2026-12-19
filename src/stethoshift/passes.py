@@ -147,7 +147,7 @@ def compatible(a, b, device):
 def aggregate(attempts, batch):
     from collections import defaultdict, Counter
     import numpy as np
-    from .rig import candidate
+    from .rig import candidate, CENTERS, spreads, MAX_SPREAD_DB
 
     by_pass = defaultdict(list)
     for t in sorted(attempts, key=lambda x: json.dumps(x, sort_keys=True)):
@@ -229,9 +229,7 @@ def aggregate(attempts, batch):
             for p, t, k in rows:
                 bins = t.get("thirds") or []
                 f = [v.get("center") for v in bins]
-                if "sweep_spacing_hz" in t and f != [
-                    1000 * 2 ** (i / 3) for i in range(-15, 2)
-                ]:
+                if "sweep_spacing_hz" in t and f != list(CENTERS):
                     issues.add("Missing sweep frequency bins " + d)
                 if grid is None:
                     grid = f
@@ -254,12 +252,8 @@ def aggregate(attempts, batch):
                 else:
                     series.append(bins)
             bank.append(series)
-            spread = (
-                np.ptp([[v["relative"] for v in b] for b in series], axis=0)
-                if series
-                else []
-            )
-            unstable = [hz for hz, r in zip(grid or [], spread) if r > 3]
+            spread = spreads(series) if series else []
+            unstable = [hz for hz, r in zip(grid or [], spread) if r > MAX_SPREAD_DB]
             if d == "reference" and unstable:
                 issues.add("Unstable reference")
             details[d] = dict(

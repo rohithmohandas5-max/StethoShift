@@ -31,4 +31,6 @@ Keep equalisation exploratory given concentrated gains. Use four independent cal
 
 ## 8C | proposed scope and software boundaries
 
+8C.1 keeps the earlier provisional comparator veto above 3 dB at any center, requires nonoverlapping source playback and separates operator-confirmed mounts from scheduled labels. Faculty review remains pending.
+
 Version 3 schedules represent one comparator file per simultaneous event, each linked to two distinct target phones. This preserves all observations while counting independent mounting blocks separately. Legacy paired profiles remain opt-in. The comparator is a coloured chain, the third model unresolved and loading an experimental threat. The DRAFT protocol prioritizes direct B vs A and makes the two-unit coupling interaction exploratory. Acceptance ties include the complete boundary group in retrospective operating-point reports. Keep earlier expected-error AURC unchanged. Preserve the CPU research driver and limit GPU use to qualification and explicit helper calls until parity is known.

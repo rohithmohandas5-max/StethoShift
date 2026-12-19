@@ -1,7 +1,7 @@
-"""Prospective version 3 design. Blocks, not files, count as remounts."""
+"""Prospective version 3 design with separate mount and file evidence."""
 
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from random import Random
 from . import rig
 
@@ -89,6 +89,35 @@ def registry(r, profile):
     return r
 
 
+def block_evidence(plan, observed, passed):
+    blocks = defaultdict(list)
+    for event in plan["events"]:
+        blocks[event["block"]].append(event)
+    statuses = {}
+    for block, events in blocks.items():
+        anchor = events[0]
+        k = anchor["id"]
+        if not all(e["id"] in passed for e in events):
+            status = "INCOMPLETE"
+        elif plan["profile"] in ("free", "engineering"):
+            status = "ENGINEERING_ONLY"
+        elif plan["acquisition"] == "MOCK_SYNTHETIC_FILE":
+            status = "SIMULATED"
+        else:
+            status = "UNVERIFIED"
+            checks = [observed[k, d].get("mount_check") for d in anchor["slots"]]
+            if plan["acquisition"] == "PHYSICAL_SYNTHETIC_SOURCE" and all(
+                isinstance(c, dict)
+                and c.get("anchor_batch") == observed[k, d]["batch"]
+                and c.get("reseated") is True
+                and c.get("comparator_fixed") is True
+                for d, c in zip(anchor["slots"], checks)
+            ):
+                status = "OPERATOR_CONFIRMED"
+        statuses[str(block)] = status
+    return statuses
+
+
 def reconcile(plan, observed):
     events = schedule(plan["profile"], plan["seed"])
     registry(plan["registry"], plan["profile"])
@@ -106,12 +135,26 @@ def reconcile(plan, observed):
     seen = set()
     groups = defaultdict(list)
     mounts = defaultdict(set)
-    last = None
-    passed = 0
+    occupied = []
+    durations = {}
+    comparator_charts = []
+    invalid_grids = []
+    passed = set()
     pct = []
     for e, b in zip(events, plan["batches"]):
         k = e["id"]
         ref = next(d for d, t in e["slots"].items() if t["role"] == "COMPARATOR")
+        frames, rate = b.get("frames"), b.get("rate")
+        duration_ok = (
+            type(frames) is int
+            and type(rate) is int
+            and 4000 <= rate <= 48000
+            and 0 < frames <= 170 * rate
+        )
+        if not duration_ok:
+            errors[k] = "missing or invalid playback duration"
+        else:
+            durations[k] = frames / rate
         good = []
         times = set()
         for d, slot in e["slots"].items():
@@ -120,11 +163,25 @@ def reconcile(plan, observed):
             if not a:
                 errors[err] = "missing"
                 continue
+            # Retain occupied time even for invalid takes or conflicting declarations.
+            try:
+                declaration = a.get("declaration") if a.get("failure") else a
+                t = datetime.fromisoformat(declaration.get("time"))
+                if t.utcoffset() is None:
+                    raise ValueError
+                times.add(t.astimezone(timezone.utc))
+            except (TypeError, ValueError, OverflowError, AttributeError):
+                errors[err] = (
+                    a.get("failure")
+                    or "missing or invalid timezone-aware playback start"
+                )
+                continue
             if a.get("failure"):
                 errors[err] = a["failure"]
                 continue
             if (
-                a["slot"] != slot
+                a.get("acquisition", plan["acquisition"]) != plan["acquisition"]
+                or a["slot"] != slot
                 or a["device"] != d
                 or a["batch"] != b["batch"]
                 or a["settings"] != plan["registry"]
@@ -139,71 +196,107 @@ def reconcile(plan, observed):
                 errors[err] = "duplicate take"
                 continue
             seen.update((a["pcm_hash"], a["file_hash"]))
-            try:
-                t = datetime.fromisoformat(a["time"])
-                if t.utcoffset() is None or (last and t <= last):
-                    raise ValueError
-            except (TypeError, ValueError):
-                errors[err] = "check event time and order"
-                continue
-            times.add(t)
             good.append((d, a))
         if len(times) > 1:
             errors[k] = "conflicting playback times"
+        elif times and duration_ok:
+            start = next(iter(times))
+            conflicts = [
+                prev
+                for prev, t, n, sr in occupied
+                if (start - t).total_seconds() * sr < n
+            ]
+            if conflicts:
+                errors[k] = "playback overlap or out of order with " + ", ".join(
+                    conflicts
+                )
+        if duration_ok:
+            occupied.extend((k, t, frames, rate) for t in sorted(times))
+        if k in errors:
             continue
-        if times:
-            last = times.pop()
+        for d, a in good:
+            if not rig.valid_thirds(a.get("thirds")):
+                invalid_grids.append(k + "/" + d)
+            elif d == ref:
+                comparator_charts.append(a["thirds"])
         if len(good) != len(e["slots"]):
             continue
-        passed += 1
+        passed.add(k)
         for d, a in good:
             pct.extend(abs(m["ppm"]) for m in a["alignment"])
             g = d + "/" + a["slot"]["config"]
-            groups[g].append(a["thirds"])
-            mounts[g].add(a["slot"]["mount"])
+            groups[g].append(a.get("thirds"))
+            mounts[g].add(str(e["block"]))
     role = events[0]["role"]
     formal = role in ("CALIBRATION", "EVALUATION")
-    band = None
-    if (
-        role == "CALIBRATION"
-        and not errors
-        and all(len(v) >= 3 for v in mounts.values())
-        and all(len(t) == 17 for v in groups.values() for t in v)
-    ):
-        band = rig.candidate(list(groups.values()))
+
+    def unstable(charts):
+        if not charts:
+            return []
+        return [
+            dict(hz=f, range_db=float(delta))
+            for f, delta in zip(rig.CENTERS, rig.spreads(charts))
+            if delta > rig.MAX_SPREAD_DB
+        ]
+
+    comparator_instability = unstable(comparator_charts)
+    target_instability = {}
     responses = {}
     for group, charts in groups.items():
-        if not all(len(t) == 17 for t in charts):
+        if not all(map(rig.valid_thirds, charts)):
             continue
-        curve = []
-        for column in zip(*charts):
-            values = [b["relative"] for b in column]
-            curve.append(
-                dict(
-                    hz=column[0]["center"],
-                    mean_db=sum(values) / len(values),
-                    range_db=max(values) - min(values),
-                )
+        if group.split("/")[0] != ref and (bad := unstable(charts)):
+            target_instability[group] = bad
+        responses[group] = [
+            dict(
+                hz=column[0]["center"],
+                mean_db=sum(b["relative"] for b in column) / len(column),
+                range_db=float(delta),
             )
-        responses[group] = curve
+            for column, delta in zip(zip(*charts), rig.spreads(charts))
+        ]
+    statuses = block_evidence(plan, observed, passed)
+    confirmed = {k for k, v in statuses.items() if v == "OPERATOR_CONFIRMED"}
+    band = None
+    if role != "CALIBRATION":
+        state = "NOT_CALIBRATION"
+    elif errors:
+        state = "INCOMPLETE_SCHEDULE"
+    elif invalid_grids:
+        state = "INVALID_FREQUENCY_GRID"
+    elif comparator_instability:
+        state = "UNSTABLE_COMPARATOR"
+    elif "UNVERIFIED" in statuses.values():
+        state = "UNVERIFIED_MOUNTS"
+    elif not all(len(v) >= 3 for v in mounts.values()):
+        state = "INSUFFICIENT_MOUNTS"
+    else:
+        band = rig.candidate(list(groups.values()))
+        state = "PROVISIONAL_BAND_AVAILABLE" if band else "NO_USABLE_BAND"
     return dict(
         relative_response=responses,
         schema=3,
         population="SYNTHETIC",
         acquisition=plan["acquisition"],
         profile=plan["profile"],
+        playback_seconds=durations,
         expected_events=len(events),
         expected_files=len(expected),
-        qualified_events=passed,
+        qualified_events=len(passed),
         missing=len(expected - set(observed)),
         issues=errors,
-        independent_mounts={k: len(v) for k, v in mounts.items()},
+        scheduled_blocks=len(statuses),
+        block_status=statuses,
+        simulated_blocks=sum(v == "SIMULATED" for v in statuses.values()),
+        operator_confirmed_blocks=len(confirmed),
+        independent_mounts={k: len(v & confirmed) for k, v in mounts.items()},
         measurements={k: len(v) for k, v in groups.items()},
         max_abs_ppm=max(pct, default=None),
         candidate_hz=band,
-        band_state="PROVISIONAL_BAND_AVAILABLE"
-        if band
-        else "INSUFFICIENT_MEASUREMENTS",
+        invalid_grids=invalid_grids,
+        comparator_instability=comparator_instability,
+        target_instability=target_instability,
+        band_state=state,
         schedule_state=(
             "FORMAL_SCHEDULE_INCOMPLETE" if errors else "FORMAL_SCHEDULE_COMPLETE"
         )

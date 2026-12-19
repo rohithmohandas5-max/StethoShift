@@ -1,3 +1,7 @@
+## 8C.1 | file-only integrity review
+
+The current [operator guide](hardware/THREE_PHONES.md) covers sequential playback durations, separate block confirmations and the [comparator hold](hardware/CALIBRATION_INTEGRITY.md). Previous simulated block counts do not establish independent physical mounts. No physical band or protocol approved.
+
 # Session 8C | software review, 19 December 2026
 
 [Start here](PREHARDWARE_READINESS.md). Current three-handset proposal supersedes single-phone scheduling for core work. All older results below are retained in their original contexts. No physical pilot, patient modelling, permission, frozen protocol or protected evaluation. Third model, app processing and reference stability unresolved.

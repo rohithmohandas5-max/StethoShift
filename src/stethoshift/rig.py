@@ -66,6 +66,29 @@ def deconvolve(x, y, sr):
     return np.fft.rfftfreq(len(x), 1 / sr), b * a.conj() / (power + 1e-8 * power.max())
 
 
+CENTERS = tuple(1000 * 2 ** (i / 3) for i in range(-15, 2))
+MAX_SPREAD_DB = 3.0
+
+
+def valid_thirds(chart):
+    return (
+        isinstance(chart, list)
+        and len(chart) == len(CENTERS)
+        and all(
+            isinstance(cell, dict)
+            and cell.get("center") == center
+            and type(cell.get("relative")) in (float, int)
+            and np.isfinite(float(cell["relative"]))
+            and type(cell.get("usable")) is bool
+            for cell, center in zip(chart, CENTERS)
+        )
+    )
+
+
+def spreads(charts):
+    return np.ptp([[v["relative"] for v in chart] for chart in charts], axis=0)
+
+
 def thirds(x, y, noise, sr):
     f, h = deconvolve(x, y, sr)
 
@@ -77,8 +100,7 @@ def thirds(x, y, noise, sr):
     db = 20 * np.log10(np.maximum(abs(h), 1e-10))
     ref = np.median(db[(f >= 200) & (f <= 600)])
     result = []
-    for i in range(-15, 2):
-        center = 1000 * 2 ** (i / 3)
+    for center in CENTERS:
         lo, hi = center / 2 ** (1 / 6), center * 2 ** (1 / 6)
         band = (f >= lo) & (f < hi)
         bg = (nf >= lo) & (nf < hi)
@@ -108,11 +130,11 @@ def candidate(groups):
         return None
     best = []
     current = []
+    ranges = [spreads(g) for g in groups]
     for i, f in enumerate(centers):
         if all(
-            all(a[i]["usable"] for a in g)
-            and np.ptp([a[i]["relative"] for a in g]) <= 3
-            for g in groups
+            all(a[i]["usable"] for a in g) and spread[i] <= MAX_SPREAD_DB
+            for g, spread in zip(groups, ranges)
         ):
             current.append(f)
             if len(current) > len(best):

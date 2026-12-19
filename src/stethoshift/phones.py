@@ -21,6 +21,23 @@ def read(p):
     return json.loads(p.read_text(encoding="utf-8-sig"))
 
 
+def playback(folder):
+    """Use the generated source clock, never the recorder lead or tail."""
+    m = read(folder / "manifest.json")
+    path = folder / "playlist.wav"
+    info = sf.info(path)
+    if (
+        m["batch"] != folder.name
+        or m["population"] != "SYNTHETIC"
+        or sha(path) != m["sha"]
+        or info.format != "WAV"
+        or info.samplerate != m["sr"]
+        or info.frames <= 0
+    ):
+        raise ValueError("Invalid playback duration or source")
+    return dict(frames=info.frames, rate=info.samplerate)
+
+
 def create(profile, settings, seed=83, *, mock=False):
     events = schedule(profile, seed)
     registry(settings, profile)
@@ -28,17 +45,33 @@ def create(profile, settings, seed=83, *, mock=False):
     root = Path("data/phones") / uuid.uuid4().hex
     root.mkdir(parents=True)
     batches = []
+    previous_block = None
     for e in events:
         folder, _ = playlist([0])
         m = folder / "manifest.json"
+        if mock:
+            save(m, dict(read(m), mock=True))
         batch = folder.name
-        batches.append(dict(batch=batch, manifest=sha(m), sources=["sweep", 0]))
+        batches.append(
+            dict(batch=batch, manifest=sha(m), sources=["sweep", 0], **playback(folder))
+        )
         loc = root / e["id"]
         loc.mkdir()
         ref = next(d for d, x in e["slots"].items() if x["role"] == "COMPARATOR")
+        extra = {}
+        if (
+            not mock
+            and e["role"] in ("CALIBRATION", "EVALUATION")
+            and previous_block != e["block"]
+        ):
+            extra["mount_check"] = dict(
+                anchor_batch=batch, reseated=False, comparator_fixed=False
+            )
+        previous_block = e["block"]
         save(
             loc / "declaration.json",
             dict(
+                **extra,
                 time="",
                 declared=False,
                 event=e,
@@ -185,6 +218,23 @@ def audit(root):
             or sha(folder / "manifest.json") != b["manifest"]
         ):
             raise ValueError("Incorrect batch")
+        try:
+            if (
+                read(folder / "manifest.json").get("mock")
+                and plan["acquisition"] != "MOCK_SYNTHETIC_FILE"
+            ):
+                raise ValueError("Mock playlist")
+            actual = playback(folder)
+            if any(key in b for key in actual) and not all(
+                type(b.get(key)) is int and b[key] == value
+                for key, value in actual.items()
+            ):
+                raise ValueError("Conflicting duration")
+            b.update(actual)  # Recover older plans in memory only.
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as ex:
+            raise ValueError(
+                f"{e['id']}: missing or inconsistent playback duration or provenance"
+            ) from ex
         loc = root / e["id"]
         dec = read(loc / "declaration.json")
         if {p.name for p in loc.glob("*.wav")} - {d + ".wav" for d in e["slots"]}:
@@ -212,12 +262,20 @@ def audit(root):
                 raise ValueError("Corrupt archived original")
             try:
                 row, _ = align(raw, folder, plan["registry"]["devices"][d])
-                entry = dict(dec, device=d, slot=slot, **row)
+                entry = dict(
+                    dec, device=d, slot=slot, acquisition=plan["acquisition"], **row
+                )
             except (ValueError, RuntimeError) as ex:
                 entry = dict(failure=str(ex), file_hash=dest.name, declaration=dec)
             save(dest / (uuid.uuid4().hex + ".json"), entry)
             observed[e["id"], d] = entry
     report = reconcile(plan, observed)
+    # Preserve the prior snapshot, including pre-update summaries.
+    snapshot = uuid.uuid4().hex
+    for name in ("review", "summary"):
+        path = root / (name + ".json")
+        if path.exists():
+            shutil.copyfile(path, root / (name + "-" + snapshot + ".json"))
     save(root / "review.json", list(observed.values()))
     save(root / "summary.json", report)
     return report

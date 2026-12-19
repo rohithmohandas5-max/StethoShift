@@ -4,7 +4,7 @@ Item | Proposal | Open gate
 ---|---|---
 Primary question | How do paired acquisition channels change discrimination and calibration for identical sources? | Faculty approval of scope and title
 Primary model | Regularized MFCC source probe as a transparent candidate, neural probes secondary | Confirm before genuine modelling, no synthetic winner selected
-Primary comparison | Matched direct phone versus measured reference, retain digital original and other devices | Characterize coloration, mounting and reference stability
+Primary comparison | Matched direct B versus direct A at balanced target positions, retain C and digital original separately. A is uncalibrated. Lab reference optional | Characterize coloration, mounting and reference stability
 Discrimination | Difference in positive-negative pair weighted within-fold subject AUROC | Matched denominators and prespecified multiplicity
 Probability | Paired Brier difference and skill against training prevalence | Preserve stable log loss, sensitivity and specificity
 Adaptation | Zero-label EQ and normalization, supervised k4 and k10, explicit extra labels | Original large budgets retained as proposals, verify feasibility
