@@ -1,5 +1,7 @@
 > See [updated scenarios](PROCUREMENT_SCENARIOS.md) for current price observations and [compatibility review](COMPATIBILITY_WORKSHEET.md) before decisions. Earlier prices below are historical.
 
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
 # Bench bill of materials | 18 December 2026
 Ceiling Rs 1500 including freight and adapters. Listings are observations, not quotations. Check delivery to Kochi, taxes, actual stock and matching revision with the lab before approval.
 

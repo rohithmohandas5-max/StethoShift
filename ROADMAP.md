@@ -39,3 +39,7 @@ Session 8A. Verified file-only pass integrity and common-band MFCC replication, 
 
 ## 8B preparation
 P0 passed. P1 and P2 await actual models, loan decisions and supervised inspection. One matched generated direct-phone pair is the next engineering goal. Full calibration and all genuine work remain pending.
+
+## Current pre-hardware priorities
+
+8C replaces the one-handset core with [three-phone engineering](docs/hardware/THREE_PHONES.md). Old profile retained for optional laboratory equipment. [Release matrix](docs/PREHARDWARE_COMPLETION_MATRIX.md) controls status over earlier planning rows. Next P0 is handset format and dry inspection. P1 is cleared free-air swaps and interference measurement. P2 is separate independent phantom calibration. In parallel verify source rights and institutional decisions. No study model or protected job until its gate is met.

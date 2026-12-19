@@ -1,4 +1,6 @@
 # Draft bench protocol
+
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
 Inspect dry connections and rated supply with lab staff. Keep amplifier, wiring and S24 dry. Place a sealed phantom tub on a stable support, transducer against its dry outer wall, reference and test positions marked separately. Use a repeatable fixture with measured contact load. Record dimensions, gel recipe, temperature, elapsed time and ambient noise. Begin with muted gain, increase only to a clear unclipped capture. Never listen through a coupled chestpiece during playback.
 
 Counterbalance direct/coupled phone order AB then BA, repeating reference across passes. Fix sample rate and gain. Record PCM and verify actual WAV headers, gain compression with repeated tone levels, noise suppression and clipping. Do not assume unprocessed support. Use at least three independent placements. Keep equalisation sweeps separate from measurement sessions.

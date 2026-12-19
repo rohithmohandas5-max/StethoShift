@@ -1,5 +1,7 @@
 # First laboratory day | generated signals only
 
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
 Proposed sequence. No physical stage has been performed. A student and supervising staff operate any cleared equipment manually. Use a fresh batch for engineering checks and one common playlist batch for the formal calibration series.
 
 Stage | Action and stop rule

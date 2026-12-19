@@ -57,7 +57,7 @@ def pooled(
         b"".join(t.detach().cpu().numpy().tobytes() for t in m.state_dict().values())
     ).hexdigest()
     for i, row in enumerate(x):
-        raw = row.numpy().tobytes()
+        raw = row.detach().cpu().numpy().tobytes()
         source = sources[i] if sources is not None else hashlib.sha256(raw).hexdigest()
         key = hashlib.sha256(
             repr(
@@ -71,6 +71,7 @@ def pooled(
                     weights,
                     tuple(row.shape),
                     row.dtype,
+                    str(next(m.parameters()).device),
                 )
             ).encode()
             + raw
@@ -91,7 +92,7 @@ def pooled(
             ):
                 raise ValueError()
         except (OSError, ValueError, EOFError):
-            result = encoder(row[None]).numpy()[0]
+            result = encoder(row[None].to(next(m.parameters()).device)).cpu().numpy()[0]
             if (
                 result.shape != (dim,)
                 or result.dtype != np.float32

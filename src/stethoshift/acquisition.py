@@ -59,7 +59,15 @@ def marker(item, end, sr):
     return (0.18 * x / max(abs(x))).astype("f")
 
 
-def prepare(order=(0, 1, 2), sr=8000, gap=0.4, provider=None, pilot=False):
+def prepare(
+    order=(0, 1, 2),
+    sr=8000,
+    gap=0.4,
+    provider=None,
+    pilot=False,
+    *,
+    simulation_root=None,
+):
     if (
         "sweep" in order
         or not 1 <= len(order) <= 12
@@ -69,7 +77,11 @@ def prepare(order=(0, 1, 2), sr=8000, gap=0.4, provider=None, pilot=False):
     ):
         raise ValueError("Invalid playlist")
     batch = uuid.uuid4().hex
-    folder = Path("data/replay") / batch
+    if simulation_root is not None:
+        batch = "mock8c"
+    folder = (
+        Path("data/replay") if simulation_root is None else simulation_root
+    ) / batch
     folder.mkdir(parents=True)
     blank = np.zeros(round(gap * sr))
     tone = 0.08 * np.sin(2 * np.pi * 440 * np.arange(sr) / sr)
@@ -113,6 +125,7 @@ def prepare(order=(0, 1, 2), sr=8000, gap=0.4, provider=None, pilot=False):
         sha=sha(wav),
         version=2,
         pilot=pilot,
+        mock=simulation_root is not None,
     )
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return folder

@@ -1,5 +1,7 @@
 # Procurement decision | HOLD
 
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
 Checked 19 December 2026. Indian web snapshots can be cached and disagree. This sheet updates the historical BOM. No stock reservation, single-unit local availability, tax beyond explicit inclusions, freight to Kochi or delivered quotation confirmed. No loans assumed. Existing laptop and S24 are proposed hosts at zero incremental cost. Verify ports and software first.
 
 ## Price evidence in INR

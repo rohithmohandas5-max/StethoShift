@@ -1,3 +1,32 @@
+# DRAFT | StethoShift research protocol, amendment 8C
+
+**Working title for faculty review**
+StethoShift: Evaluating Cross-Smartphone Acquisition Shift and Acoustic Coupling in Heart-Sound Classification Using a Low-Cost Phantom.
+
+This opening amendment governs conflicts with the history below. The wider paired acoustic replay proposal remains the motivation. This document authorizes no recordings, model fits on genuine data, threshold freeze or protected access. Scope, dates, feasibility, publication terms and institutional review are unresolved.
+
+## Questions and estimands
+
+Cross-dataset differences entangle device and population. Replaying each source across chains controls the input. The apparatus also adds its own response and cannot establish chest or tissue equivalence. [Literature and evidence](docs/research/LITERATURE.md) explains prior overlap.
+
+1. Primary RQ1. Does the direct B chain change within-fold discrimination and probability loss versus fixed A for the same replayed sources? Propose a two-sided difference from zero for both pair-weighted AUROC and Brier, averaged over balanced direct-only positions within source. Also report C separately as secondary. The comparator includes its location, processing and handset. This estimates an acquisition contrast, not intrinsic microphone quality.
+2. Secondary RQ2. Estimate coupled minus direct within each target at matched position and block. Compare with the all-direct row sharing that position. The coupling intervention includes mechanical load. Test loading on the unchanged target and comparator before accepting simultaneous contrasts.
+3. Secondary RQ3. Do independent correction, normalization or supervised recalibration improve Brier and discrimination against matched source controls? Keep both adaptation budget designs. No chosen winner.
+4. Exploratory RQ4. Can technical and uncertainty checks identify errors without excluding an entire class? The earlier volunteer question survives as conditional E8.
+5. Exploratory RQ5. Difference of B and C coupling effects. One unit per model and uncertain processing prevent a manufacturer inference.
+
+## Proposed conduct
+
+Use [version 3](docs/hardware/THREE_PHONES.md) with PCM exports, fixed settings and verified placement log. Separate free air, H engineering, calibration mounts and unused evaluation mounts. Choose a common contiguous response band and thresholds only after independent synthetic-source physical checks. Record silence, steps, alignment, clipping, sweep stability and failure at every attempt. A dropout, wrong event, mismatched settings, failed comparator or ambiguous marker blocks the event. Preserve failed files. Repeat a complete simultaneous event with a new key. Predeclare retry limits and order deviation handling before the study. Never select by classifier outcome. Missing model or calibration remains unavailable, not a signal failure.
+
+Use the [reconciled adult pool](docs/research/DATASET_RECONCILIATION.md) only after age, consent, control ascertainment, multi-label meaning, institutional permission, storage, replay and distribution scope are resolved. Exclude MVP, ambiguous ages and unresolved diagnoses. Review exact byte and decoded duplicates with site provenance, quarantine unresolved cross-subject links before splitting and never count a repeated take as a new site. Confirm the canonical manifest and leakage audit. No diagnoses to participants. Private data stay local, separate from academic outputs.
+
+Propose MFCC and source-only standardized logistic regression as the simplest primary candidate, with TinyCNN and PCGCNN as secondary baselines. Select without protected results. Start from 4 kHz windows of 5 seconds at 2.5 second stride on supported matched bands. Distinguish proposal from simulator settings. Average window probabilities within recording, then valid planned repeats within source, then equal source means per subject for each device. Keep site and position contrasts before averaging. STRICT_COMPLETE primary, matched-available sensitivity only. Report missing subjects, technical failures and accepted denominators separately. No transfer of subject calibration to single clips.
+
+Use [analysis and traceability](docs/research/ANALYSIS8C.md) with training-only fitting and independent temperature, OOD and conformal allocations. Report all directions and failed methods. Before freeze approve primary comparison, eligibility, permissions, feasible roles, complete schedule, band, retry rules, correction, model configuration, versions, seed plan and analysis script hashes. A protected run requires a successful synthetic rehearsal and separate final authorization. Archive a genuine execution failure, document exposure and require independent adjudication before any restart. No retry for disappointing results.
+
+## Earlier questions, proposed bars and amendments retained for traceability
+
 # DRAFT | StethoShift
 No real modelling, partitions or E10 authorization. Freeze eligible manifest digest, split hashes, acquisition/QC, missingness, methods, seeds, hypotheses and statistical rules before modelling. Keep IDs private.
 
@@ -28,7 +57,8 @@ STRICT_COMPLETE is the provisional primary policy. Report recording availability
 ## Session 6 methodology note | DRAFT
 Prospective candidate for RQ1 is common-trained, common-evaluated device minus paired reference on matched recordings. The physical band must come from independent calibration before outcome review. Report source restriction, mismatch, acquisition and interaction contrasts separately. Use direct subject probabilities for observable ties, stable log-domain probability aggregation for loss and a separately labeled ordering sensitivity. The historical inverse-logit score bound is excluded from the new direct probability contrast. Treat fold-conditional intervals as descriptive. No empirical protocol, endpoint, threshold or analysis population is frozen.
 
-## Session 7 | DRAFT amendment for review\nPrespecify sorted paired resampling, training-role prevalence controls, observed probabilities and stable losses, reference response measurement and separate fixed-source and resource-budget designs. The 10,000-draw exploration is a numerical sensitivity check. No new clinical estimand or primary decision rule is frozen.
+## Session 7 | DRAFT amendment for review
+Prespecify sorted paired resampling, training-role prevalence controls, observed probabilities and stable losses, reference response measurement and separate fixed-source and resource-budget designs. The 10,000-draw exploration is a numerical sensitivity check. No new clinical estimand or primary decision rule is frozen.
 
 ## Session 8A | DRAFT for discussion
 Working title pending faculty confirmation, StethoShift: Evaluating Acquisition-Channel Shift and Low-Cost Adaptation in Heart-Sound Classification Using Controlled Acoustic Replay.

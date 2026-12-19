@@ -111,6 +111,37 @@ def system(y, mask, quality=None, ood=None, states=None):
     )
 
 
+def operating_points(y, p, levels=(0.6, 0.8, 1.0)):
+    """Retrospective valid predictions only. Include all confidence ties at cutoff."""
+    y, p = validate(y, p)
+    conf = np.round(abs(p - 0.5), 14)
+    result = []
+    for target in levels:
+        if not 0 < target <= 1:
+            raise ValueError("Acceptance must be in (0,1]")
+        cutoff = (
+            float(np.sort(conf)[-int(np.ceil(target * len(y)))]) if len(y) else None
+        )
+        use = conf >= cutoff if len(y) else np.zeros(0, bool)
+
+        def frac(i, positive, use=use):
+            rows = use & (y == i)
+            return float(np.mean(positive[rows])) if rows.any() else None
+
+        result.append(
+            dict(
+                target=target,
+                n=int(use.sum()),
+                eligible=len(y),
+                actual=float(use.mean()) if len(y) else None,
+                confidence=cutoff,
+                sensitivity=frac(1, p >= 0.5),
+                specificity=frac(0, p < 0.5),
+            )
+        )
+    return result
+
+
 def metrics(y, p, q, quality=None, ood=None):
     y = np.asarray(y)
     ok = np.ones(len(y), bool) if quality is None else np.asarray(quality, bool)
@@ -136,6 +167,7 @@ def metrics(y, p, q, quality=None, ood=None):
     return dict(
         n=len(y),
         system=decisions,
+        retrospective=operating_points(y, p),
         auroc=roc_auc_score(y, p) if len(set(y)) == 2 else None,
         ap=average_precision_score(y, p) if y.any() else None,
         confusion=cm.tolist(),

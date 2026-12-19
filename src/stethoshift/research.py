@@ -230,13 +230,7 @@ def map_sites(conf):
 
 
 def run(resume=None, dry=False, config=None):
-    import subprocess
-
-    def git(*args):
-        return subprocess.run(
-            ["git", *args], capture_output=True, text=True
-        ).stdout.strip()
-
+    from .provenance import revision
     from importlib.metadata import version
 
     start = time.perf_counter()
@@ -326,8 +320,7 @@ def run(resume=None, dry=False, config=None):
             fixture="severe_calibration_shift",
             backend="cpu",
             seed=seed,
-            commit=git("rev-parse", "HEAD"),
-            dirty=bool(git("status", "--porcelain")),
+            **revision(),
             timestamp=datetime.datetime.now().astimezone().isoformat(),
             outputs={},
         )

@@ -1,0 +1,123 @@
+{
+  "population": "SYNTHETIC",
+  "schema": 3,
+  "acquisition": "MOCK_SYNTHETIC_FILE",
+  "source_rate": 8000,
+  "seed": 891,
+  "failed_control": "Review signal level or clipping",
+  "devices": {
+    "PHONE_A": {
+      "config": "DIRECT",
+      "role": "COMPARATOR",
+      "rate": 48000,
+      "delay_ms": 100,
+      "ppm": 0,
+      "ppm_error": 0.0,
+      "offset_error_ms": 0.25,
+      "residual_ms": 0.0,
+      "confidence": 0.9721663149667713
+    },
+    "PHONE_B": {
+      "config": "DIRECT",
+      "role": "TARGET",
+      "rate": 44100,
+      "delay_ms": 250,
+      "ppm": 80,
+      "ppm_error": 3.333333333435178,
+      "offset_error_ms": 0.24999999999820943,
+      "residual_ms": 0.10000000000172804,
+      "confidence": 0.9355689215492244
+    },
+    "PHONE_C": {
+      "config": "STETHOSCOPE_COUPLED",
+      "role": "TARGET",
+      "rate": 48000,
+      "delay_ms": 400,
+      "ppm": -60,
+      "ppm_error": -2.499999999965361,
+      "offset_error_ms": 0.4375,
+      "residual_ms": 0.08750000000009095,
+      "confidence": 0.8357324912308237
+    }
+  },
+  "metrics": {
+    "PHONE_A": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "auc": 1.0,
+      "ap": 1.0,
+      "brier": 0.046927483289253474,
+      "skill": 0.8122900668429861
+    },
+    "PHONE_A EQ": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 3,
+      "tp": 9,
+      "sensitivity": 0.75,
+      "specificity": 1.0,
+      "auc": 1.0,
+      "ap": 1.0,
+      "brier": 0.1050915801577242,
+      "skill": 0.5796336793691033
+    },
+    "PHONE_B": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 8,
+      "tp": 4,
+      "sensitivity": 0.3333333333333333,
+      "specificity": 1.0,
+      "auc": 0.888888888888889,
+      "ap": 0.8664062789062789,
+      "brier": 0.21607061369202038,
+      "skill": 0.13571754523191848
+    },
+    "PHONE_B EQ": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 12,
+      "tp": 0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 1.0,
+      "ap": 1.0,
+      "brier": 0.4604750687227564,
+      "skill": -0.8419002748910256
+    },
+    "PHONE_C": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 8,
+      "tp": 4,
+      "sensitivity": 0.3333333333333333,
+      "specificity": 1.0,
+      "auc": 0.8263888888888888,
+      "ap": 0.8266911941544295,
+      "brier": 0.33136969655248577,
+      "skill": -0.3254787862099431
+    },
+    "PHONE_C EQ": {
+      "n": 24,
+      "tn": 12,
+      "fp": 0,
+      "fn": 12,
+      "tp": 0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "auc": 0.888888888888889,
+      "ap": 0.8664062789062789,
+      "brier": 0.4838602028405507,
+      "skill": -0.9354408113622028
+    }
+  }
+}

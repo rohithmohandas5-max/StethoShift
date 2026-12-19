@@ -1,5 +1,7 @@
 # Student operator | files only
 
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
 Use PowerShell in the project directory after setup. Commands do not operate a microphone or play sound. Only the generated playlist and independently recorded synthetic-source bench captures are supported. Patient, volunteer and protected evaluation operations are disabled.
 
 ## Digital checks

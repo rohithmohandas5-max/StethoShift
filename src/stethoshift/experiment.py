@@ -6,7 +6,7 @@ import hashlib
 import json
 import uuid
 import datetime
-import subprocess
+from .provenance import revision
 from importlib.metadata import distributions
 import soundfile as sf
 from scipy import signal
@@ -15,10 +15,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from pathlib import Path
 from . import cfg, audio, models, stats, resources, data, rig
-
-
-def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
 
 
 def simulate(seed=42):
@@ -43,8 +39,7 @@ def simulate(seed=42):
         experiment="SMOKE",
         schema=1,
         config_hash=hashlib.sha256(json.dumps(conf).encode()).hexdigest(),
-        commit=git("rev-parse", "HEAD"),
-        dirty=bool(git("status", "--porcelain")),
+        **revision(),
         timestamp=datetime.datetime.now().astimezone().isoformat(),
         packages={d.name: d.version for d in distributions()},
         status="running",

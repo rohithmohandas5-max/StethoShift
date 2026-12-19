@@ -1,4 +1,5 @@
 import io
+from stethoshift.views import demo_view, acquisition_view
 from stethoshift.reports import discover
 import streamlit as st
 from stethoshift.audio import decode, windows, logmel
@@ -7,12 +8,20 @@ import numpy as np
 st.set_page_config(page_title="StethoShift", layout="wide")
 st.title("StethoShift")
 st.caption("Paired acoustic replay · Research prototype · No clinical use")
-tab, upload = st.tabs(["Synthetic experiments", "Recording quality"])
+
+st.warning("SYNTHETIC RESEARCH DEMONSTRATION | NO CLINICAL VALIDATION")
+demo, plan, tab, upload = st.tabs(
+    ["Three phones", "Acquisition plan", "Experiment history", "Technical quality"]
+)
+with demo:
+    demo_view()
+with plan:
+    acquisition_view()
 with tab:
-    st.warning("SYNTHETIC ? Software checks only. No clinical inference.")
+    st.warning("SYNTHETIC | Software checks only. No clinical inference.")
     runs, issues = discover()
     if issues:
-        st.caption("Skipped invalid or incomplete runs ? " + ", ".join(issues))
+        st.caption("Skipped invalid or incomplete runs | " + ", ".join(issues))
     if runs:
         r = runs[st.selectbox("Run", sorted(runs, reverse=True))]
         st.caption(f"Commit {r['commit']} · Seed {r['seed']} · {r['runtime']:.2f} s")
@@ -121,9 +130,11 @@ with upload:
     f = st.file_uploader("WAV up to 60 seconds", type="wav")
     if f:
         try:
+            if f.size > 12 * 1024**2:
+                raise ValueError("Use a WAV under 12 MiB")
             x, sr = decode(io.BytesIO(f.getvalue()))
             w = windows(x, sr)
-            st.audio(f.getvalue(), format="audio/wav")
+
             st.write(f"{sr} Hz · {len(w)} windows · Basic signal checks passed")
             st.line_chart(x[:: max(1, len(x) // 2000)])
             st.caption(

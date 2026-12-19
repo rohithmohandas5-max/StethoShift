@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>StethoShift working draft</title><style>
+ body{max-width:820px;margin:2em auto;padding:0 5%;font:17px/1.48 Georgia;color:#142f43}h1,h2,header{font-family:system-ui;line-height:1.18}h2{font-size:1.22em;margin-top:1.8em}header,a{color:#007260}header{letter-spacing:.12em;border-bottom:2px solid;padding-bottom:10px}table{border-collapse:collapse}td{padding:.3em;border:1px solid #adceca}img,svg{width:100%;display:block}pre{white-space:pre-wrap;font-size:.87em}h1,h2{break-after:avoid}img,svg,table,pre{break-inside:avoid} @page{size:A4;margin:17mm}@media print{body{font-size:10.5pt;margin:0;padding:0}img{max-height:78mm}svg{max-height:105mm}}</style><body><header>STETHOSHIFT / DRAFT / NO CLINICAL VALIDATION</header><h1>Oral defence | practice in pairs</h1>
+<h2>Motivation and signals</h2>
+<p>1. What is a PCG? A time series of acoustic vibrations associated with cardiac activity.</p>
+<p>2. How does an ECG differ? It records electrical potential. We analyse sound.</p>
+<p>3. Why can a murmur label be insufficient? An acoustic observation does not establish which valve lesion, if any, is present.</p>
+<p>4. Why confirm the control definition? Being apparently healthy and having disease excluded by a documented test give different evidence.</p>
+<p>5. Can one subject have several lesions? Yes. Retain known flags separately and mask unknown ones.</p>
+<p>6. Why replay? It permits different chains to receive the same source event.</p>
+<p>7. Does replay recover physiology? It adds another transfer path to an already filtered recording. Missing frequencies remain missing.</p>
+<p>8. What is the sample unit? The original subject for classification and an independent remount for fixture repeatability.</p>
+<p>9. Why avoid windows as patients? They share both source characteristics and recording artefacts.</p>
+<p>10. What sets Nyquist frequency? Half the sampling rate. Use antialias filtering before downsampling.</p>
+<h2>Models and preprocessing</h2>
+<p>11. Why do we keep raw audio? Every derived version must be auditable against an unaltered source.</p>
+<p>12. What does a spectrogram show? Windowed frequency energy over time. Shorter windows trade frequency precision for timing.</p>
+<p>13. Why mel features? They compress frequency information into a fixed representation. Narrow defects may be obscured.</p>
+<p>14. What is an MFCC? A coefficient of the cosine transform of log mel energies.</p>
+<p>15. What does the probe learn? A weighted sum of features and intercept mapped to a probability by a sigmoid.</p>
+<p>16. How do CNNs differ? Shared kernels learn local patterns directly from a time-frequency input.</p>
+<p>17. Why two compact networks? TinyCNN checks the pipeline quickly. PCGCNN adds depth and small-batch normalization.</p>
+<p>18. Is a GPU necessary? CPU runs support the core pipeline. An accelerator is optional after numerical checks.</p>
+<p>19. Could duration leak the outcome? Yes. Inspect nuisance baselines and ensure grouping before feature fitting.</p>
+<p>20. Why fit scaling inside folds? A global fit would use held-out distribution information.</p>
+<p>21. Why avoid foundation weights now? Provenance, overlap, rights and CPU cost remain uncertain.</p>
+<p>22. Why not equalise the evaluation clip against itself? It would leak information into the correction and overstate recovery.</p>
+<h2>Hardware and synchronization</h2>
+<p>23. What is fixed about A? Its location within each block. It remains a coloured recorder.</p>
+<p>24. Why rotate positions? Otherwise spatial response could look like a handset difference.</p>
+<p>25. Why rotate order? Warmup and time trends could masquerade as treatment effects.</p>
+<p>26. Why a sham load? It helps separate mechanical loading of the fixture from acoustic coupling.</p>
+<p>27. What if neighbours change? Stop simultaneous attribution and evaluate sequential controls.</p>
+<p>28. Why agar? Adjustable low-cost mechanical coupling. Its tissue equivalence is unproven.</p>
+<p>29. What does AGC do? It changes gain with signal history. Check equal-amplitude steps before and after a louder interval.</p>
+<p>30. Does WAV imply raw? No. PCM can contain earlier processing.</p>
+<p>31. How do markers estimate drift? Divide observed spacing by nominal spacing, subtract one and multiply by a million for ppm.</p>
+<p>32. Can two markers correct arbitrary timing? No. Local discontinuities require extra checks or rejection.</p>
+<p>33. Why unique playlists? Event markers make a stale comparator easier to detect.</p>
+<p>34. Why cap inverse gain? A deep null can turn background noise into apparent signal.</p>
+<p>35. What stops a wet fixture test? Any leak or condensation near equipment. Stop and ask supervising staff before further work.</p>
+<h2>Evidence and limitations</h2>
+<p>36. What is AUROC? Probability that a random positive outranks a negative, with half credit for ties.</p>
+<p>37. Why distinguish pooled AUROC? Different fold score scales can reorder cross-fold pairs even with unchanged within-fold rankings.</p>
+<p>38. Can perfect ranking miss every positive? Yes, when all scores fall below the operating threshold.</p>
+<p>39. What does Brier loss measure? Mean squared difference between predicted probability and the binary label.</p>
+<p>40. What does negative skill mean? Worse loss than the specified training-prevalence predictor.</p>
+<p>41. How is calibration checked? Compare observed fractions with predicted probabilities and report bin sizes and limitations.</p>
+<p>42. Why not balance every training set? Reweighting changes the implied prior and can damage probability calibration.</p>
+<p>43. Which 806 result is uncomfortable? Correction moved 13 of 14 controls into false positives despite a large loss reduction.</p>
+<p>44. Why pair the bootstrap? Preserve the association of both measurements on the same subject.</p>
+<p>45. What does that interval miss? Refitting uncertainty and future sessions or hardware changes.</p>
+<p>46. What can four negative tests show? One wrong changes specificity by 25 points. Even four correct leave a low Wilson bound.</p>
+<p>47. Why is k4 ambiguous? Four fitted examples may require twelve labelled candidates for balanced selection.</p>
+<p>48. Is marginal conformal coverage a class guarantee? No. Classwise calibration requires enough independent examples per class.</p>
+<p>49. Can zero selective error be misleading? Yes. A system can reject all positives. Report acceptance by class.</p>
+<p>50. What does ND leave unresolved? Legal terms, participant consent, replay scope and release of derivatives must be reviewed separately.</p>
+<p>51. What is the narrow contribution? Joint paired measurement of signal and classifier changes under documented crossover and budget constraints.</p>
+<p>52. What if no correction helps? Report direction, uncertainty, failure causes and negative findings without selecting a friendlier held-out sample.</p>
+</body></html>

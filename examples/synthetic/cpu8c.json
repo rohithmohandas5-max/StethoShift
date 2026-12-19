@@ -1,0 +1,30 @@
+{
+  "request": "cpu",
+  "selected": "cpu",
+  "fallback": false,
+  "torch": "2.16.0+cpu",
+  "cuda": null,
+  "available": false,
+  "gpu": null,
+  "free_bytes": null,
+  "precision": "float32",
+  "TinyCNN": {
+    "train_per_s": 1161.1165296620306,
+    "forward_per_s": 3910.221318351889,
+    "embeddings_per_s": 3888.0248835515577,
+    "cpu_reload_max_abs": 0.0
+  },
+  "PCGCNN": {
+    "train_per_s": 237.39097819538097,
+    "forward_per_s": 541.3598960663172,
+    "embeddings_per_s": 537.3455131626373,
+    "cpu_reload_max_abs": 0.0
+  },
+  "population": "SYNTHETIC",
+  "batch": 2,
+  "seed": 42,
+  "threads": 2,
+  "elapsed_s": 3.338818999999603,
+  "peak_gpu_bytes": null,
+  "peak_process_mib": 346.0390625
+}

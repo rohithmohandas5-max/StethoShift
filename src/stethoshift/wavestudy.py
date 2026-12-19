@@ -9,7 +9,7 @@ from importlib.metadata import version
 from . import completeness
 import time
 import datetime
-import subprocess
+from .provenance import revision
 from collections import defaultdict
 import numpy as np
 from scipy.stats import rankdata
@@ -776,7 +776,6 @@ def run(c, seeds=(42,), resume=None):
     info = dict(
         schema=5 if c.get("matrix") else 4,
         environment=env,
-        dirty=bool(subprocess.check_output(["git", "status", "--porcelain"])),
         identity=ident,
         profile=c["profile"],
         configuration=c,
@@ -785,9 +784,7 @@ def run(c, seeds=(42,), resume=None):
         acquisition="DIGITAL_SYNTHETIC",
         status="running",
         timestamp=datetime.datetime.now().astimezone().isoformat(),
-        commit=subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], text=True
-        ).strip(),
+        **revision(),
         seed=seeds[0],
         seeds=seeds,
     )

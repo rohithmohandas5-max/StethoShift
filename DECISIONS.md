@@ -28,3 +28,7 @@ Session 8A. Retain every independent reference observation. Count independent re
 
 ## Session 8B
 Keep equalisation exploratory given concentrated gains. Use four independent calibration blocks for balanced phone order, two separate evaluation blocks and a fresh reference per pass. Keep engineering pairs separate. No bandwidth assignment before physical review.
+
+## 8C | proposed scope and software boundaries
+
+Version 3 schedules represent one comparator file per simultaneous event, each linked to two distinct target phones. This preserves all observations while counting independent mounting blocks separately. Legacy paired profiles remain opt-in. The comparator is a coloured chain, the third model unresolved and loading an experimental threat. The DRAFT protocol prioritizes direct B vs A and makes the two-unit coupling interaction exploratory. Acceptance ties include the complete boundary group in retrospective operating-point reports. Keep earlier expected-error AURC unchanged. Preserve the CPU research driver and limit GPU use to qualification and explicit helper calls until parity is known.

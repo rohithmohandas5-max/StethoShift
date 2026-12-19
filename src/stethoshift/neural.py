@@ -46,7 +46,17 @@ def loss(logits, y, weight=None):
 
 
 def train(
-    x, y, subjects, roles, *, seed=42, epochs=12, batch=4, patience=3, weight=None
+    x,
+    y,
+    subjects,
+    roles,
+    *,
+    seed=42,
+    epochs=12,
+    batch=4,
+    patience=3,
+    weight=None,
+    device="cpu",
 ):
     if (
         len(subjects) != len(x)
@@ -54,8 +64,13 @@ def train(
         or not set(roles.get(s) for s in subjects) == {"head", "validation"}
     ):
         raise ValueError("Require disjoint training and validation subjects")
+    from .compute import resolve
+
+    backend = resolve(device)["selected"]
     torch.manual_seed(seed)
-    model = PCGCNN(1 if y.ndim == 1 else y.shape[1])
+    if weight is not None:
+        weight = weight.to(backend)
+    model = PCGCNN(1 if y.ndim == 1 else y.shape[1]).to(backend)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     train_ids, val_ids = [
         torch.tensor([i for i, s in enumerate(subjects) if roles[s] == role])
@@ -69,15 +84,15 @@ def train(
         losses = []
         for idx in train_ids[torch.randperm(len(train_ids))].split(batch):
             optimizer.zero_grad()
-            value = loss(model(x[idx]), y[idx], weight)
+            value = loss(model(x[idx].to(backend)), y[idx].to(backend), weight)
             value.backward()
             optimizer.step()
             losses.append(value.item())
         model.eval()
         with torch.inference_mode():
             val = loss(
-                torch.cat([model(x[idx]) for idx in val_ids.split(batch)]),
-                y[val_ids],
+                torch.cat([model(x[idx].to(backend)) for idx in val_ids.split(batch)]),
+                y[val_ids].to(backend),
                 weight,
             ).item()
         history.append(
@@ -103,7 +118,12 @@ def infer(model, x, batch=1, passes=1):
     try:
         return torch.stack(
             [
-                torch.cat([model(b) for b in x.split(batch)]).sigmoid()
+                torch.cat(
+                    [
+                        model(b.to(next(model.parameters()).device)).cpu()
+                        for b in x.split(batch)
+                    ]
+                ).sigmoid()
                 for _ in range(passes)
             ]
         )

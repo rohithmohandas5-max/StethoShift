@@ -1,5 +1,7 @@
 # First lab day | synthetic signals only
 
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
 The first goal is one traceable reference and target pair. No patient clips, people wearing the scope, volunteers or voices in captures. The software handles files only. Print BENCH_CARD.html and copy PILOT_LOG.md for every attempt.
 
 Follow the [staged schedule](PILOT_SCHEDULE.md) and [operator commands](STUDENT_OPERATOR_GUIDE.md). Use anonymous codes for both placements, fixture and configuration.

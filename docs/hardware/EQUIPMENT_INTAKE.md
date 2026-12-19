@@ -1,6 +1,8 @@
 # College lab equipment intake
 
-Bring the [blank inventory](EQUIPMENT_INTAKE.csv), [procurement matrix](HARDWARE_BOM.md), [diagrams](RIG_DIAGRAMS.md) and [visit checklist](LAB_VISIT_CHECKLIST.md). Fill a local copy under private/. Keep blank cells unknown until checked. Record models, settings and loan conditions without personal names or serial numbers.
+> For the current core design follow [the three-phone procedure](THREE_PHONES.md). This earlier laboratory profile remains an optional extension. Keep one-handset pilot commands and allocations separate from schema 3.
+
+Print the [three-phone intake card](INTAKE_CARD.html). Bring the [blank inventory](EQUIPMENT_INTAKE.csv), [procurement matrix](HARDWARE_BOM.md), [diagrams](RIG_DIAGRAMS.md) and [visit checklist](LAB_VISIT_CHECKLIST.md). Fill a local copy under private/. Keep blank cells unknown until checked. Record models, settings and loan conditions without personal names or serial numbers.
 
 - Verify the S24 can save a real mono PCM WAV. Check processing, available storage, export and microphone location. Identify the laptop output, available DAC and cable.
 - Ask for microphone calibration and orientation data, preamp power, line or microphone level, ADC channel count, clock, gain range and supported PCM rates. Confirm simultaneous monitoring during each separate phone pass.

@@ -28,3 +28,7 @@ Session 6 | Five-fold paired matrix at bdf8772 verified 58 artifacts and 7840 su
 Session 7. Corrected hash-sensitive intervals with unchanged AUROC points. Reference filter alone raised mean MFCC probability by .147315. All main phone probes lost to source prevalence. Conditional acceptance remained zero. See docs/research/SESSION7_VALIDATION.md.
 
 Session 8A. Reproduced the order-dependent calibration defect and corrected all-pass reporting. Five audited and ten fresh MFCC waveform seeds, nine controlled variants, an additional post-hoc no-signal permutation check, eleven prospective TinyCNN fits and mock file-only acquisition completed. See docs/research/SESSION8A_VALIDATION.md. The fresh mean filter shift was close to zero despite a large positive original shift. No clinical evidence or physical measurements.
+
+## 8C | synthetic and engineering checks
+
+Fresh seed 806 regeneration confirmed 43 of 49 switches, all toward class one. Despite lower squared loss, balanced accuracy declined. No model changed. See [analysis](docs/research/ANALYSIS8C.md). The three-phone mock qualified 16 generated events. All 16 fixed comparator traces contributed to stability, four independent block labels per condition. No physical band inferred. [Evidence boundary](docs/PREHARDWARE_READINESS.md).

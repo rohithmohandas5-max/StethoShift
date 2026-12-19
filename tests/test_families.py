@@ -25,7 +25,6 @@ def test_family_roles():
 
 def test_family_exec(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(w.subprocess, "check_output", lambda *a, **kw: "test")
     torch.set_num_threads(2)
     for family in "ABC":
         c = dict(

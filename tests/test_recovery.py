@@ -48,4 +48,25 @@ def test_results_view(tmp_path, monkeypatch):
     )
     (folder / "run.json").write_text(json.dumps(info))
     app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=30)
-    assert not app.exception and len(app.dataframe) == 1
+    assert not app.exception
+    # Count experiment tables separately from the new acquisition schedule.
+    tables = [t.value for t in app.dataframe if "model" in t.value.columns]
+    assert len(tables) == 1
+    assert tables[0][["model", "n", "auroc"]].to_dict("records") == [
+        {"model": "test", "n": 2, "auroc": 1}
+    ]
+    assert sum("event" in t.value.columns for t in app.dataframe) == 1
+
+
+def test_export_identity(tmp_path, monkeypatch):
+    from stethoshift import provenance
+
+    monkeypatch.setattr(provenance, "ROOT", tmp_path)
+    src = tmp_path / "src"
+    src.mkdir()
+    p = src / "m.py"
+    p.write_text("x=1")
+    first = provenance.revision()
+    assert first["commit"].startswith("export-") and first["dirty"] is None
+    p.write_text("x=2")
+    assert provenance.revision()["commit"] != first["commit"]

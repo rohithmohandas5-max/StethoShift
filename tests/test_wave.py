@@ -30,7 +30,6 @@ def test_folds():
 
 def test_wave(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(w.subprocess, "check_output", lambda *args, **kw: "test")
     torch.set_num_threads(2)
     c = w.config("WAVE_SMOKE")
     c.update(

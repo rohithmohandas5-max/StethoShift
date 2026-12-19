@@ -4,7 +4,7 @@ import time
 import json
 import platform
 import threading
-import subprocess
+from stethoshift.provenance import revision
 from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
@@ -61,7 +61,7 @@ def main():
             for k in ["numpy", "scipy", "torch", "soundfile", "scikit-learn"]
         },
         threads=w.torch.get_num_threads(),
-        dirty=bool(subprocess.check_output(["git", "status", "--porcelain"])),
+        dirty=revision()["dirty"],
     )
     try:
         c = w.config("WAVE_DEVELOPMENT")

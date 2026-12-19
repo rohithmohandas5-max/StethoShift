@@ -45,7 +45,6 @@ def test_paired_pcm(monkeypatch):
 
 def test_matrix_run(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(w.subprocess, "check_output", lambda *a, **kw: "test")
     torch.set_num_threads(2)
     c = dict(
         w.config("WAVE_SMOKE"),

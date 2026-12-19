@@ -1,0 +1,44 @@
+{
+  "schema": 3,
+  "session": "?",
+  "fixture": "?",
+  "playback_gain": "?",
+  "devices": {
+    "PHONE_A": {
+      "model": "OnePlus 13",
+      "app_version": "?",
+      "os_version": "?",
+      "microphone": "?",
+      "gain": "?",
+      "processing": "?",
+      "orientation": "?",
+      "rate": 48000,
+      "pcm": "PCM_16",
+      "channels": 1
+    },
+    "PHONE_B": {
+      "model": "Samsung Galaxy S24",
+      "app_version": "?",
+      "os_version": "?",
+      "microphone": "?",
+      "gain": "?",
+      "processing": "?",
+      "orientation": "?",
+      "rate": 48000,
+      "pcm": "PCM_16",
+      "channels": 1
+    },
+    "PHONE_C": {
+      "model": "?",
+      "app_version": "?",
+      "os_version": "?",
+      "microphone": "?",
+      "gain": "?",
+      "processing": "?",
+      "orientation": "?",
+      "rate": 48000,
+      "pcm": "PCM_16",
+      "channels": 1
+    }
+  }
+}

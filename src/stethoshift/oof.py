@@ -5,7 +5,7 @@ import json
 import time
 import uuid
 import datetime
-import subprocess
+from .provenance import revision
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
@@ -643,9 +643,7 @@ def run(
         mode=c.get("mode", "subject"),
         seed=c["seed"],
         timestamp=datetime.datetime.now().astimezone().isoformat(),
-        commit=subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], text=True
-        ).strip(),
+        **revision(),
         status="running",
     )
     dump(path / "registry.json", info)
