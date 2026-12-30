@@ -1,3 +1,7 @@
+## 30 December 2026 | Stage 1 pilot recorded
+
+First physical recordings: three phones, free air, generated sounds only. [Results and files](stage1/README.md) and the [current handover](../handover.md) replace older statements below that no recording exists. No physical band, calibration, classifier result or protocol has been approved. Full suite on Linux with Python 3.12: 136 passed, 1 expected skip. Style checks passed for 84 files.
+
 ## 8C.1 | file-only integrity review
 
 The current [operator guide](hardware/THREE_PHONES.md) covers sequential playback durations, separate block confirmations and the [comparator hold](hardware/CALIBRATION_INTEGRITY.md). Previous simulated block counts do not establish independent physical mounts. No physical band or protocol approved.

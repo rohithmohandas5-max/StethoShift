@@ -32,3 +32,7 @@ Session 8A. Reproduced the order-dependent calibration defect and corrected all-
 ## 8C | synthetic and engineering checks
 
 Fresh seed 806 regeneration confirmed 43 of 49 switches, all toward class one. Despite lower squared loss, balanced accuracy declined. No model changed. See [analysis](docs/research/ANALYSIS8C.md). The three-phone mock qualified 16 generated events. All 16 fixed comparator traces contributed to stability, four independent block labels per condition. No physical band inferred. [Evidence boundary](docs/PREHARDWARE_READINESS.md).
+
+## Stage 1 pilot | 30 December 2026, first physical recordings
+
+Fifteen WAV files from three phones: six of silence, three of a practice sound and six of F01 and F02. All sounds were generated. No gel, stethoscope, patient or volunteer. The six F01 and F02 files matched their sounds under the revised payload check, and one of six did under the original. Zero of two playbacks qualified, because start times were not recorded. The Realme lowered 315 to 1,000 Hz by about 15 dB in the quiet part in every take. The S24 and OnePlus held within 0.3 dB. Usable range 160 to 1,250 Hz. Status stays ENGINEERING_ONLY. No physical band, calibration or classifier result. See [Stage 1](docs/stage1/README.md).

@@ -166,6 +166,10 @@ def align(path, folder, device, source=0):
     ref = sf.read(
         original, start=item["offset"] + sr // 5 + gap, frames=item["length"]
     )[0]
+    # A small speaker plays the fixture's wideband hiss far better than its low
+    # thumps, so compare only the band covered by the markers and sweep.
+    band = signal.butter(4, [40, 1500], fs=sr, btype="bandpass", output="sos")
+    ref, heard = (signal.sosfiltfilt(band, z) for z in (ref, payload[1]))
 
     def similarity(a, b):
         # Accommodate group delay without searching the entire recording.
@@ -176,7 +180,7 @@ def align(path, folder, device, source=0):
 
     quality = [
         float(similarity(a, b))
-        for a, b in zip(np.array_split(ref, 4), np.array_split(payload[1], 4))
+        for a, b in zip(np.array_split(ref, 4), np.array_split(heard, 4))
     ]
     if min(quality) < 0.1:
         raise ValueError("Review payload correspondence")

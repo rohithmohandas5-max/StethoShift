@@ -1,0 +1,40 @@
+{
+  "relative_response": {},
+  "schema": 3,
+  "population": "SYNTHETIC",
+  "acquisition": "FREE_AIR_ENGINEERING",
+  "profile": "free",
+  "playback_seconds": {
+    "F01": 30.0,
+    "F02": 30.0
+  },
+  "expected_events": 2,
+  "expected_files": 6,
+  "qualified_events": 0,
+  "missing": 0,
+  "issues": {
+    "F01/PHONE_A": "Review payload correspondence",
+    "F01/PHONE_B": "Review payload correspondence",
+    "F01/PHONE_C": "Review payload correspondence",
+    "F02/PHONE_A": "Review payload correspondence",
+    "F02/PHONE_B": "missing or invalid timezone-aware playback start",
+    "F02/PHONE_C": "Review payload correspondence"
+  },
+  "scheduled_blocks": 2,
+  "block_status": {
+    "1": "INCOMPLETE",
+    "2": "INCOMPLETE"
+  },
+  "simulated_blocks": 0,
+  "operator_confirmed_blocks": 0,
+  "independent_mounts": {},
+  "measurements": {},
+  "max_abs_ppm": null,
+  "candidate_hz": null,
+  "invalid_grids": [],
+  "comparator_instability": [],
+  "target_instability": {},
+  "band_state": "NOT_CALIBRATION",
+  "schedule_state": "ENGINEERING_ONLY",
+  "approval": "MANUAL_REVIEW_REQUIRED"
+}

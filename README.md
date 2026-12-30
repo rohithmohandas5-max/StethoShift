@@ -1,9 +1,11 @@
 # StethoShift
 
+**Continuing the project? Start with [handover.md](handover.md).** The Stage 1 pilot of 30 December 2026, with its recordings and report, is in [docs/stage1](docs/stage1/README.md).
+
 [Current deliverables and gates](docs/PREHARDWARE_READINESS.md) | [Three phones](docs/hardware/THREE_PHONES.md) | [Offline demo](docs/REPRODUCE.md). Older instructions describe the original lab profile.
 RSET Kochi · B.Tech AI & Data Science · Research prototype
 
-Measure how changing acquisition channels affects valve disease classification when the source recording is held fixed. Current executable demonstration uses generated signals only.
+Measure how changing acquisition channels affects valve disease classification when the source recording is held fixed. Current executable demonstration uses generated signals only. The Stage 1 phone recordings also hold only room noise and generated sounds.
 
 ## Research design and implementation
 
@@ -11,7 +13,7 @@ Compare the same generated source across simulated reference, phone, coupled and
 
 * src/stethoshift contains waveform generation, prospective schedules, lineage checks, MFCC and compact CNNs, subject aggregation, paired statistics and file-based pilot tools.
 * configs defines CPU limits and synthetic profiles. tests exercises integrity, recovery and finite-sample behavior. tools contains benchmark and filter checks. app.py displays local summaries.
-* docs contains research records, laboratory procedures and diagrams. examples/synthetic contains selected aggregate results. Generated data and results stay outside version control.
+* docs contains research records, laboratory procedures and diagrams. examples/synthetic contains selected aggregate results. Generated data and results stay outside version control, except the team's own Stage 1 recordings of silence and generated sounds in docs/stage1.
 
 Use Windows x64, Python 3.12 and the pinned CPU wheel on a machine with about 16 GiB RAM. The setup preflight checks the project drive. Use two CPU threads, zero loader workers and one job at a time. Keep 3 GiB RAM and 35 GiB disk free. No GPU, pretrained download or patient data needed for smoke tests.
 

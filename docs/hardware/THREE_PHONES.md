@@ -1,6 +1,6 @@
 # Three phones | prospective operator card, schema 3
 
-**No measurements yet.** Manual generated-signal operation only after clearance. [Printable layout](positions.svg). Keep apps local, disable cloud backup and avoid speech, people and personal files. Never export a populated registry. Record firmware, recorder version, selected port, source, effects, gain, orientation, rate, channel count and actual PCM subtype. Unknown processing should be recorded as unknown and treated as a limitation.
+**First free-air pilot: 30 December 2026, [results](../stage1/README.md). No calibration yet.** Manual generated-signal operation only after clearance. [Printable layout](positions.svg). Keep apps local, disable cloud backup and avoid speech, people and personal files. Never export a populated registry. Record firmware, recorder version, selected port, source, effects, gain, orientation, rate, channel count and actual PCM subtype. Unknown processing should be recorded as unknown and treated as a limitation.
 
 ## Before spending anything
 

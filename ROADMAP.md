@@ -43,3 +43,7 @@ P0 passed. P1 and P2 await actual models, loan decisions and supervised inspecti
 ## Current pre-hardware priorities
 
 8C replaces the one-handset core with [three-phone engineering](docs/hardware/THREE_PHONES.md). Old profile retained for optional laboratory equipment. [Release matrix](docs/PREHARDWARE_COMPLETION_MATRIX.md) controls status over earlier planning rows. Next P0 is handset format and dry inspection. P1 is cleared free-air swaps and interference measurement. P2 is separate independent phantom calibration. In parallel verify source rights and institutional decisions. No study model or protected job until its gate is met.
+
+## 30 December 2026
+
+P5 has its first physical file pilot in free air, engineering only. P10 stays blocked on the guide's answer about no-gel results, ethics and consent. The order of work is in [handover.md](handover.md).

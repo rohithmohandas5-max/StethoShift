@@ -3,6 +3,8 @@
 **Review build · generated audio only · no clinical validation**
 Working title for faculty review — Evaluating Cross-Smartphone Acquisition Shift and Acoustic Coupling in Heart-Sound Classification Using a Low-Cost Phantom.
 
+**Updated 30 December 2026:** a first free-air pilot exists. See [handover.md](../handover.md) and [Stage 1](stage1/README.md). The gates below are otherwise unchanged.
+
 ## Start here
 
 * [Installation, troubleshooting, optional GPU and demo sequence](REPRODUCE.md) · [Completion matrix](PREHARDWARE_COMPLETION_MATRIX.md) · [Validation record](PROJECT_STATUS.md)

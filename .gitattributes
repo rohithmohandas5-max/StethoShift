@@ -1,0 +1,5 @@
+*.wav binary
+*.zip binary
+*.pdf binary
+*.png binary
+docs/stage1/SHA256SUMS text eol=lf

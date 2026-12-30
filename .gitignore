@@ -1,6 +1,7 @@
 .*
 !.gitignore
 !.env.example
+!.gitattributes
 __pycache__/
 *.pyc
 *.egg-info/
@@ -16,7 +17,6 @@ embeddings/
 *.np*
 *.csv
 *.key
-handover.md
 MASTER_PROMPT.md
 AGENTS.md
 StethoShift-full-context.md
@@ -42,3 +42,10 @@ credentials*.json
 pass.json
 
 /lab_pack/
+
+# Stage 1: the team's own recordings of silence and generated sounds only.
+# Never add BMD-HS audio, original or re-recorded.
+!docs/stage1/results/
+!docs/stage1/recordings/**/*.wav
+!docs/stage1/sounds/*.wav
+!docs/stage1/session/*.zip
