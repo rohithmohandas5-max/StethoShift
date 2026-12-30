@@ -6,11 +6,20 @@
 
 ![Drawing to scale. From above, a round tub sits over the left end of the speaker with a phone on each of three sides. From the end, two book stacks carry the tub just above the speaker, and higher stacks carry the phones.](gel_layout.png)
 
-## What to buy
+## What is needed
 
-**Plain agar-agar powder, 20 g.** Two 10 g sachets are best. One is used and one is a spare. Agar should be the only ingredient. Jelly mix and gelatin will not do.
+**The only thing to buy is agar.**
 
-Everything else is at home: a 13.6 cm tub, pan, jug, cling film, a rubber band, books, foam board, ruler, scissors, and a little flour for stiff dough. Tape is needed only if the sound test shows a leak.
+| Item | Status |
+| --- | --- |
+| Plain agar-agar powder, 20 g | **Buy.** Two 10 g sachets are best, one to use and one spare. Agar should be the only ingredient. Jelly mix and gelatin will not do |
+| Phones, laptop, speaker, ruler | Have |
+| Two 13.6 cm tubs, one to cut and one spare | Have |
+| Pan, jug, cling film, rubber bands | Have |
+| Books, foam board, sketch pens | Have |
+| Flour and water for stiff dough, scissors, stove, spoon, old towel | Check at home |
+| Cardboard to fold into a narrow 2 cm support | Check at home |
+| Packing tape | Only if the sound test shows a leak |
 
 ## Make the gel, the day before
 

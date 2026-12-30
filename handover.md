@@ -20,7 +20,7 @@ It is a B.Tech AI and Data Science mini project by four students at Rajagiri Sch
 | Proposal of 23 December | Rohith says everyone approved it. The copy seen here has only the four students' signatures, with the guide's and coordinator's still blank |
 | Stage 1 pilot, phones only | Done. 15 recordings, [report](docs/stage1/PILOT_REPORT.md) written |
 | Stage 2, gel and the main recordings | Not started |
-| Stage 3, stethoscope | Not started. To be borrowed |
+| Stage 3, stethoscope | Not started. To be borrowed. [Plan](docs/stage3/STETHOSCOPE_PLAN.md) written |
 | Real heart sounds | On hold until ethics and consent are settled |
 | Classifier on any real recording | Not started. The software blocks real data on purpose |
 | Paper, report, slides, viva questions | Drafts only, with no real results in them |
@@ -34,7 +34,7 @@ The gel and the stethoscope are both used, as in the approved proposal. The no-g
 1. **Test the Realme's other settings.** This needs no gel. Only the Realme records. Set Audio Recorder to Mic, play `2_practice.wav` once and save `C_mic`. Set it to Default, repeat and save `C_default2`. Also ask what the source was set to before. Run `tools.gain_check` on both files. If neither is steady, an app that offers the "Voice recognition" source is an option, but no free WAV app with it has been confirmed. If any setting changes, all three phones need a new session with new sound files.
 2. **Set up the gel.** The agar can be bought now. It is the only thing to buy. Follow [GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md), which has a drawing to scale. It is a plan and nothing has been built. Then compare the sound with and without the gel, to find leaks and to see whether it is still loud enough.
 3. **Make the main recordings through the gel: 12 playbacks and 36 files.** They use generated sounds. Every phone takes a turn in every place. The software still expects phone A to stay fixed, so it needs a small change first.
-4. **Add the stethoscope,** once one is borrowed. The software already has a plan with 16 playbacks and 48 files.
+4. **Add the stethoscope,** once one is borrowed. Follow [STETHOSCOPE_PLAN.md](docs/stage3/STETHOSCOPE_PLAN.md): 16 playbacks and 48 files, then a later check of 8 and 24. The software already has both. If a stethoscope can be borrowed before the gel is made, that set might replace the 12 playbacks in step 3. This is an option and nothing has been decided.
 5. **Real heart sounds,** only after the ethics answer. If that answer is no, the project could still be submitted as an engineering study with generated sounds. Ask the guide early whether that is acceptable.
 6. **Final analysis, report and viva.**
 
@@ -100,7 +100,9 @@ Claude drafted this answer for Rohith to send. **It is not known whether it was 
 
 **Have:** the three phones, three laptops, the Fingers F2.0 speaker, a ruler, books, sketch pens, a torch, cling film, rubber bands, soft foam board, a pan, a jug and USB cables. Three plastic tubs: two of 13.6 cm wide and 7.8 cm high, one of 12.4 cm wide and 12.3 cm high.
 
-**Not in hand or not confirmed:** agar (about 20 g of plain powder, buy next), dough from flour and water, a stethoscope and its tube.
+**For the gel stage, buy only agar** (20 g of plain powder). Check at home for flour, scissors, a stove, a spoon, an old towel and cardboard. The full list is in [GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md). Whether the agar has been bought is not known.
+
+**For the stethoscope stage, buy nothing yet.** Borrow one adult stethoscope whose head comes off its tube. A soft tube of about 30 cm, putty and a weight of about 200 g are provisional until it is measured. The list is in [STETHOSCOPE_PLAN.md](docs/stage3/STETHOSCOPE_PLAN.md).
 
 **Not needed:** a bare speaker, amplifier, 5 V supply, phone stands, caliper, scale or thermometer.
 
@@ -141,6 +143,7 @@ Do not guess any of these. Ask, or report them as not recorded.
 - Whether the phones had cases on
 - Whether the guide knows that the stethoscope is a later stage and not dropped
 - Whether someone must inspect the setup before it is switched on, or approve making the gel
+- Which stethoscope will be borrowed, and its sizes
 - Whether the follow-up to the dataset owner was sent
 - Whether a copy of the proposal signed by the guide and coordinator exists
 - First review date, final submission date and the college's rule on declaring AI assistance
@@ -205,6 +208,7 @@ To push from the new PC, sign in to GitHub as the owner of the fork.
 | Pilot results, settings and recordings | [docs/stage1/README.md](docs/stage1/README.md) |
 | How to record | [docs/stage1/GUIDE.md](docs/stage1/GUIDE.md) |
 | How to build the gel setup | [docs/stage2/GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md) |
+| Stethoscope plan and items | [docs/stage3/STETHOSCOPE_PLAN.md](docs/stage3/STETHOSCOPE_PLAN.md) |
 | Parts and main recording plan | [docs/stage1/EQUIPMENT.md](docs/stage1/EQUIPMENT.md) |
 | Analysis of the whole project | [docs/stage1/PROJECT_ANALYSIS.md](docs/stage1/PROJECT_ANALYSIS.md) |
 | What was said and decided on 30 December | [docs/archive/CHAT_LOG_2026-12-30.md](docs/archive/CHAT_LOG_2026-12-30.md) |
@@ -223,5 +227,6 @@ The same five documents as in `docs/stage1` also exist as editable Claude Docs i
 | 30 December 2026 (Session 8D in the old numbering) | Stage 1 pilot recorded and reported. Recordings, sounds, session, report and history added here. Payload check changed. Gain check, restore and analysis tools added | 136 passed, 1 skipped. Style checks passed. Pilot numbers recomputed and identical |
 | 30 December 2026, evening | Next steps corrected. The gel and the stethoscope are both used, so the question about a no-gel main result was removed from the handover, guide, equipment sheet and pilot report | Links and private details checked. No code changed |
 | 30 December 2026, evening | Gel assembly plan and drawing added, with the layout redone for the 5 cm distance. Nothing has been built | Distances, clearances and balance calculated. Sound loss through the gel is an estimate |
+| 30 December 2026, evening | Stethoscope plan and both item lists added | Compared with the three-phone procedure, assembly steps, draft protocol, proposal and the software's own schedule. Nothing has been tried |
 
 Add a row after every milestone.

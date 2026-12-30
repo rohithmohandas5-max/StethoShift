@@ -181,7 +181,7 @@ All three phones record the same gel at the same moment, so these losses affect 
 
 ## Stage 3: add the stethoscope
 
-This stage makes the second comparison in the approved proposal: a phone on its own against a phone recording through a stethoscope. The software already has a plan for it, with 16 playbacks and 48 files over the gel. In that plan phone A stays fixed, so check it again before use. Work out the details after Stage 2.
+This stage makes the second comparison in the approved proposal: a phone on its own against a phone recording through a stethoscope. The software already has a plan for it, with 16 playbacks and 48 files over the gel. In that plan phone A stays fixed, so check it again before use. The full plan and item list are in [STETHOSCOPE_PLAN.md](../stage3/STETHOSCOPE_PLAN.md).
 
 ## What the published specs say
 
