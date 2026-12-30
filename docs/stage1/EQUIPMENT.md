@@ -36,7 +36,7 @@ The work has three stages. Stage 1 compares the three phones and needs only what
 | Pan, jug, cling film, rubber bands | Have | Making and covering the gel |
 | Books or narrow blocks, 81 mm high | Have | Holding the tub on both sides of the speaker |
 | Foam board | Have | A soft layer under the phone stacks. Do not use it under the tub |
-| Plain agar powder, 20 g | Buy later | One gel takes 10 g and the rest is a spare. Two 10 g sachets are best because there is no scale |
+| Plain agar powder, 20 g | Buy next | One gel takes 10 g and the rest is a spare. Two 10 g sachets are best because there is no scale |
 | Soft clay, or thick dough wrapped in cling film | Find later | Sealing the 3 mm gap between speaker and tub |
 | Packing tape and an old towel | Find later | Covering the cut edge and the grille, catching leaks |
 
@@ -120,9 +120,9 @@ This stage asks whether the phone changes the recording, using generated sounds.
 
 1. **Mark the places.** Put the paper under everything. Draw round the speaker and each stack with a sketch pen and number the places 1, 2 and 3. If the paper slides, start again.
 2. **First sound test,** with two playbacks and six files. Follow the Stage 1 guide. The current software already handles this.
-3. **Main recordings,** if the first test is clear on all three phones. Follow the plan below.
+3. **Main recordings,** made in Stage 2 with the gel. The plan is below.
 
-**Settle this before the main recordings:** the software marks everything recorded without the gel as practice only. If the guide lets Stage 1 count as a main result, the protocol and the software must say so first. Deciding after seeing the results would look like choosing the answer. If the guide says no, go from the first sound test to Stage 2 and make the 12 playbacks there, so that they are not done twice.
+**Settled on 30 December:** the gel and the stethoscope are both used, as in the approved proposal. Recordings without the gel are an engineering check, which is also how the software marks them. The 12 playbacks below are made in Stage 2, with the gel.
 
 ### Main recording plan
 
@@ -137,11 +137,11 @@ The three phones take turns in all three places. The letters show which phone is
 
 That is 12 playbacks and 36 files, instead of 16 and 48. Take everything apart and rebuild it between rounds. Repeat rounds 1 and 2 later as a separate check, which adds 18 files.
 
-The old plan kept phone A in one place. A difference between A and B could then have come from the place and not the phone. Taking turns separates the two. The software still expects phone A to stay fixed, so it needs a small change once the guide agrees.
+The old plan kept phone A in one place. A difference between A and B could then have come from the place and not the phone. Taking turns separates the two. The software still expects phone A to stay fixed, so it needs a small change first. The approved abstract also says that one phone stays fixed, so tell the guide about this change before the main recordings.
 
 ## Stage 2: add the gel
 
-Start this after Stage 1 works. Buy the agar and cut the tub then, not before. Add the tub to the same layout and play the same sounds.
+Stage 1 works, so this comes next, after the short Realme test in the Stage 1 guide. The agar can be bought now. Before you make the gel, ask the guide who should approve the materials and the hot liquid, because the project’s own assembly steps ask for staff approval. Then add the tub to the layout and play the test sounds.
 
 **Holding the tub with books:** wide books bump into the phone stacks at places 1 and 2. If you have no narrow blocks, build one wide 81 mm stack on each side of the speaker. Lay foam board on it and put the phone’s own stack on top, to reach the same 121 mm. The foam keeps the tub’s vibration out of the phones.
 
@@ -200,8 +200,8 @@ Use the IdeaPad Slim 5i for playback and analysis. Lenovo’s sheet for the 14-i
 
 - [x] May we start with the phones only? Rohith reports that the guide is okay with everything (30 December)
 - [x] May we play generated test sounds at low volume through a USB speaker? Covered by the same answer
-- [ ] Can the comparison without the gel count as a main result?
-- [ ] Must someone inspect the setup before it is switched on, and who?
+- [ ] Do we need ethics approval to replay a public heart-sound dataset, and who do we apply to?
+- [ ] Must someone inspect the setup before it is switched on, or approve making the gel, and who?
 - [ ] What are the first review date and the final submission date?
 - [ ] Can we have a copy of the approved proposal page? The uploaded copy has blank guide and coordinator signatures.
 

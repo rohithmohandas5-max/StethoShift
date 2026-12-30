@@ -46,4 +46,4 @@ P0 passed. P1 and P2 await actual models, loan decisions and supervised inspecti
 
 ## 30 December 2026
 
-P5 has its first physical file pilot in free air, engineering only. P10 stays blocked on the guide's answer about no-gel results, ethics and consent. The order of work is in [handover.md](handover.md).
+P5 has its first physical file pilot in free air, engineering only. The main recordings follow with the gel, then the stethoscope. Replaying real heart sounds stays blocked on ethics and consent. The order of work is in [handover.md](handover.md).

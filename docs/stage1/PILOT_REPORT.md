@@ -94,4 +94,4 @@ Keep it in the study as a phone that processes its own sound, and report its res
 
 ## Next step
 
-Show this report to the project guide and ask one question: can recordings made without the gel count as a main result?
+This pilot is an engineering check. The main recordings will be made through the gel layer, as in the approved proposal, and the stethoscope comes after that. First comes a short test of the Realme’s Mic and Default settings. Before any real heart sound is replayed, the project guide needs to say whether the college requires ethics approval, and who to apply to.

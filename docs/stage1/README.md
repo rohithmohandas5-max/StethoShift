@@ -1,6 +1,6 @@
 # Stage 1: three phones, no gel, generated sounds
 
-Everything from the Stage 1 pilot of 30 December 2026. **It is an engineering pilot, not a main result.** No real heart sound, patient or volunteer was involved.
+Everything from the Stage 1 pilot of 30 December 2026. **It is an engineering pilot, not a main result.** No real heart sound, patient or volunteer was involved. The main recordings come next, with the gel.
 
 | File | What it is |
 | --- | --- |

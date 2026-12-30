@@ -6,7 +6,7 @@
 
 Dec 30, 2026 · Rohith
 
-Stage 1 plays generated sounds through the speaker and records them on all three phones at once. It has three parts: silent recordings, one practice playback, then two real playbacks called F01 and F02. **All three parts were done on 30 December.** The results are in the [Stage 1 pilot report](PILOT_REPORT.md). The next step is to show that report to your guide.
+Stage 1 plays generated sounds through the speaker and records them on all three phones at once. It has three parts: silent recordings, one practice playback, then two real playbacks called F01 and F02. **All three parts were done on 30 December.** The results are in the [Stage 1 pilot report](PILOT_REPORT.md). The next step is the short Realme test in Part 2, and then the gel.
 
 This is a pilot. It shows whether the phones, the speaker and the layout work. Its results count as practice for now, not as the project’s main result. The gel and the stethoscope come in later stages, so you need neither here.
 
@@ -157,7 +157,7 @@ Upload the original files. If you move them through WhatsApp, send them as docum
 
 1. If F01 and F02 are good, repeat the pair on another day to see whether the result holds.
 2. Then come the main recordings, where all three phones take turns in all three places. The plan is in the [equipment check sheet](EQUIPMENT.md). The software needs a small change first.
-3. Before those recordings, get your guide’s clear answer on whether a comparison without the gel can count as a main result. If not, make those recordings in Stage 2 with the gel, so that you do not do them twice.
+3. Make those recordings in Stage 2, with the gel. Recordings without the gel are an engineering check, not a main result. The stethoscope comes after that.
 
 ## Optional: run the software on your laptop
 

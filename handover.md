@@ -1,6 +1,6 @@
 # StethoShift handover
 
-**Updated 30 December 2026, 18:00 IST.** Stage 1 pilot is finished. This file is the starting point for any new Claude, account or PC. The latest words from Rohith always win over this file.
+**Updated 30 December 2026, evening.** Stage 1 pilot is finished. This file is the starting point for any new Claude, account or PC. The latest words from Rohith always win over this file.
 
 ## 1. The project in one minute
 
@@ -19,8 +19,7 @@ It is a B.Tech AI and Data Science mini project by four students at Rajagiri Sch
 | Software on generated signals | Works. 136 tests pass and 1 is skipped as expected (30 December, Linux) |
 | Proposal of 23 December | Rohith says everyone approved it. The copy seen here has only the four students' signatures, with the guide's and coordinator's still blank |
 | Stage 1 pilot, phones only | Done. 15 recordings, [report](docs/stage1/PILOT_REPORT.md) written |
-| Stage 1 main recordings | Not started |
-| Stage 2, gel | Not started |
+| Stage 2, gel and the main recordings | Not started |
 | Stage 3, stethoscope | Not started. To be borrowed |
 | Real heart sounds | On hold until ethics and consent are settled |
 | Classifier on any real recording | Not started. The software blocks real data on purpose |
@@ -30,14 +29,21 @@ Nobody has tested a classifier on a phone recording yet. The pilot shows that th
 
 ## 3. Next steps, in order
 
-1. **Rohith shows the [pilot report](docs/stage1/StethoShift_Stage1_pilot_report.pdf) to the guide and asks two questions.**
-   - "Can recordings without the gel count as a main result?"
-   - "Do we need ethics approval to replay a public heart-sound dataset, and who do we apply to?"
-2. **Test the Realme before any main recording.** Only the Realme records. Set Audio Recorder to Mic, play `2_practice.wav` once and save `C_mic`. Set it to Default, repeat and save `C_default2`. Also ask what the source was set to before. Run `tools.gain_check` on both files. If neither is steady, an app that offers the "Voice recognition" source is an option, but no free WAV app with it has been confirmed. If any setting changes, all three phones need a new session with new sound files.
-3. **Make the main recordings: 12 playbacks and 36 files.** Every phone takes a turn in every place. The plan is in [EQUIPMENT.md](docs/stage1/EQUIPMENT.md). The software still expects phone A to stay fixed, so it needs a small change first. If the guide says no to question 1, make these recordings with the gel instead, so they are not done twice.
-4. **Gel stage.** Do not buy agar or cut a tub before the guide answers.
-5. **Real heart sounds,** only after the ethics answer. If that answer is no, the project can still be submitted as an engineering study with generated sounds. Ask the guide early whether that is acceptable.
-6. **Stethoscope stage, final analysis, report and viva.**
+The gel and the stethoscope are both used, as in the approved proposal. The no-gel pilot is an engineering check and never a main result.
+
+1. **Test the Realme's other settings.** This needs no gel. Only the Realme records. Set Audio Recorder to Mic, play `2_practice.wav` once and save `C_mic`. Set it to Default, repeat and save `C_default2`. Also ask what the source was set to before. Run `tools.gain_check` on both files. If neither is steady, an app that offers the "Voice recognition" source is an option, but no free WAV app with it has been confirmed. If any setting changes, all three phones need a new session with new sound files.
+2. **Set up the gel.** The agar can be bought now. The steps are in [EQUIPMENT.md](docs/stage1/EQUIPMENT.md). First decide the phone layout for the tub, because the drawn one is older than the 5 cm layout used in the pilot. Then compare the sound with and without the gel to find leaks.
+3. **Make the main recordings through the gel: 12 playbacks and 36 files.** They use generated sounds. Every phone takes a turn in every place. The software still expects phone A to stay fixed, so it needs a small change first.
+4. **Add the stethoscope,** once one is borrowed. The software already has a plan with 16 playbacks and 48 files.
+5. **Real heart sounds,** only after the ethics answer. If that answer is no, the project could still be submitted as an engineering study with generated sounds. Ask the guide early whether that is acceptable.
+6. **Final analysis, report and viva.**
+
+**Ask the guide now, because the answers can take time:**
+
+- "Do we need ethics approval to replay a public heart-sound dataset, and who do we apply to?"
+- "Who should approve the gel materials and the hot liquid, and inspect the setup?" The project's own [assembly steps](docs/hardware/PHANTOM_ASSEMBLY.md) ask for staff approval before the gel is made.
+
+The [pilot report](docs/stage1/StethoShift_Stage1_pilot_report.pdf) can be shown at the same time.
 
 A repeat of the F01 and F02 pair on another day is also part of the project's own procedure. It has not been done.
 
@@ -60,7 +66,7 @@ All of this is measured from the files and can be recomputed. Details and limits
 
 | Decision | By | Note |
 | --- | --- | --- |
-| Three stages: phones, then gel, then stethoscope | Rohith | Replaces "phones alone". The approved title and abstract can stay while all three are planned |
+| Three stages: phones, then gel, then stethoscope | Rohith | Replaces "phones alone". At 18:12 IST on 30 December Rohith questioned the idea of a no-gel main result and expects both the gel and the stethoscope to be used. The approved title and abstract can stay while all three are planned |
 | Places in F01: S24 and OnePlus on the two long sides, Realme at the left end. S24 and Realme swap for F02 | Rohith's own arrangement | The first drawing had the OnePlus at the end |
 | Letters: A OnePlus 13, B Galaxy S24, C Realme 16 Pro | Plan | The first, unusable uploads had A and B swapped |
 | Unprocessed audio source on all three phones | From the silent test | The Realme needs the extra test above |
@@ -94,7 +100,7 @@ Claude drafted this answer for Rohith to send. **It is not known whether it was 
 
 **Have:** the three phones, three laptops, the Fingers F2.0 speaker, a ruler, books, sketch pens, a torch, cling film, rubber bands, soft foam board, a pan, a jug and USB cables. Three plastic tubs: two of 13.6 cm wide and 7.8 cm high, one of 12.4 cm wide and 12.3 cm high.
 
-**Not in hand or not confirmed:** agar (about 20 g of plain powder), clay or dough, packing tape, an old towel, a stethoscope and its tube.
+**Not in hand or not confirmed:** agar (about 20 g of plain powder, buy next), clay or dough, packing tape, an old towel, a stethoscope and its tube.
 
 **Not needed:** a bare speaker, amplifier, 5 V supply, phone stands, caliper, scale or thermometer.
 
@@ -118,11 +124,10 @@ Older cost tables with an amplifier and power supply are out of date.
 2. **The full replay plan is too long.** One clip per playback gives 3,296 playbacks and 27.5 hours. `phones.align` also rejects files over 60 seconds. Choose a smaller subset before seeing results.
 3. **Two papers are missing** from the literature review, bibliography and paper: Kutlu and Çolak 2026 (J. Clin. Med. 15, 8058), the closest prior work, and Łuczyński et al., DAGA 2026. Links are in [PROJECT_ANALYSIS.md](docs/stage1/PROJECT_ANALYSIS.md). [SyncRecord](https://zenodo.org/records/20398119) (McEvoy, Berry and Burke 2026, a preprint on recording with several phones in step) may be worth citing too.
 4. **The three-place rotation** for the main recordings is not in the software.
-5. **No-gel recordings always count as engineering only** in the software. If the guide accepts them as a main result, change the protocol first and the software second, before recording.
-6. **`docs/hardware/THREE_PHONES.md` and its HTML copy** use `Copy-Item ... -NoClobber`, which does not exist. Leave `-NoClobber` out.
-7. **`setup.cmd` stops without a message** below 41 GB of free disk or 3 GB of free memory.
-8. **The small speaker's weak bass** should go back into the protocol, paper and report as a limit.
-9. **The reader for real recordings** has not been written.
+5. **`docs/hardware/THREE_PHONES.md` and its HTML copy** use `Copy-Item ... -NoClobber`, which does not exist. Leave `-NoClobber` out.
+6. **`setup.cmd` stops without a message** below 41 GB of free disk or 3 GB of free memory.
+7. **The small speaker's weak bass** should go back into the protocol, paper and report as a limit.
+8. **The reader for real recordings** has not been written.
 
 ## 9. What is unknown
 
@@ -134,8 +139,8 @@ Do not guess any of these. Ask, or report them as not recorded.
 - The position of the volume control on the speaker's cable, and which laptop played the sounds
 - Whether a fan or AC was running during the silent sets, and what the short noises and the 41 Hz hum were
 - Whether the phones had cases on
-- Whether the guide's "okay with everything" covers no-gel recordings as a main result, or the stethoscope being postponed and not dropped
-- Whether someone must inspect the setup before it is switched on
+- Whether the guide knows that the stethoscope is a later stage and not dropped
+- Whether someone must inspect the setup before it is switched on, or approve making the gel
 - Whether the follow-up to the dataset owner was sent
 - Whether a copy of the proposal signed by the guide and coordinator exists
 - First review date, final submission date and the college's rule on declaring AI assistance
@@ -215,5 +220,6 @@ The same five documents as in `docs/stage1` also exist as editable Claude Docs i
 | Date | What changed | Checks |
 | --- | --- | --- |
 | 30 December 2026 (Session 8D in the old numbering) | Stage 1 pilot recorded and reported. Recordings, sounds, session, report and history added here. Payload check changed. Gain check, restore and analysis tools added | 136 passed, 1 skipped. Style checks passed. Pilot numbers recomputed and identical |
+| 30 December 2026, evening | Next steps corrected. The gel and the stethoscope are both used, so the question about a no-gel main result was removed from the handover, guide, equipment sheet and pilot report | Links and private details checked. No code changed |
 
 Add a row after every milestone.

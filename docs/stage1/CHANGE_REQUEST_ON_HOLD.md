@@ -1,6 +1,6 @@
 # StethoShift: change request for our guide
 
-> Copy of a draft for the project guide. **Not submitted and on hold.** The approved title and abstract still stand.
+> Copy of a draft for the project guide. **Not submitted and on hold.** The approved title and abstract still stand. On 30 December Rohith made clear that the project uses both the gel and the stethoscope, so the questions below about leaving them out are no longer needed.
 
 Dec 30, 2026 · Rohith
 
