@@ -5,7 +5,7 @@
 > **Changed since parts of it were written**
 > - The six silent recordings are done, and so are the practice, F01 and F02.
 > - The speaker is about 30 cm long by Rohith's second measurement, not 35 cm. The left driver was found by ear and by phone, about 5.5 cm from the left end.
-> - The layout below, with phones 40 mm from the driver and books starting at 90 mm, was not used. The pilot used 5 cm and 10 cm at right angles, as in [GUIDE.md](GUIDE.md). Decide the gel stage layout again from that.
+> - The layout below, with phones 40 mm from the driver and books starting at 90 mm, was not used. The pilot used 5 cm and 10 cm at right angles, as in [GUIDE.md](GUIDE.md). For the gel, use [GEL_ASSEMBLY.md](../stage2/GEL_ASSEMBLY.md), which replaces the layout here.
 > - No error was reported for the Unprocessed setting, but the Realme's setting was never confirmed. Whether cases were on was never stated.
 > - No paper sheet or photo was used, as far as the records show.
 
@@ -38,7 +38,7 @@ The work has three stages. Stage 1 compares the three phones and needs only what
 | Foam board | Have | A soft layer under the phone stacks. Do not use it under the tub |
 | Plain agar powder, 20 g | Buy next | One gel takes 10 g and the rest is a spare. Two 10 g sachets are best because there is no scale |
 | Soft clay, or thick dough wrapped in cling film | Find later | Sealing the 3 mm gap between speaker and tub |
-| Packing tape and an old towel | Find later | Covering the cut edge and the grille, catching leaks |
+| Packing tape and an old towel | Find later | Only needed if the gel test shows that sound leaks round the tub |
 
 ### For Stage 3, last
 
@@ -141,7 +141,7 @@ The old plan kept phone A in one place. A difference between A and B could then 
 
 ## Stage 2: add the gel
 
-Stage 1 works, so this comes next, after the short Realme test in the Stage 1 guide. The agar can be bought now. Before you make the gel, ask the guide who should approve the materials and the hot liquid, because the project’s own assembly steps ask for staff approval. Then add the tub to the layout and play the test sounds.
+Stage 1 works, so this comes next, after the short Realme test in the Stage 1 guide. The agar can be bought now. Mention the hot gel to the guide as well, because the project’s older assembly steps ask for staff approval of it. To build it, follow [GEL_ASSEMBLY.md](../stage2/GEL_ASSEMBLY.md). It replaces the layout drawing above, which is older than the 5 cm layout used in the pilot.
 
 **Holding the tub with books:** wide books bump into the phone stacks at places 1 and 2. If you have no narrow blocks, build one wide 81 mm stack on each side of the speaker. Lay foam board on it and put the phone’s own stack on top, to reach the same 121 mm. The foam keeps the tub’s vibration out of the phones.
 

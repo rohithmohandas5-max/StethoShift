@@ -32,7 +32,7 @@ Nobody has tested a classifier on a phone recording yet. The pilot shows that th
 The gel and the stethoscope are both used, as in the approved proposal. The no-gel pilot is an engineering check and never a main result.
 
 1. **Test the Realme's other settings.** This needs no gel. Only the Realme records. Set Audio Recorder to Mic, play `2_practice.wav` once and save `C_mic`. Set it to Default, repeat and save `C_default2`. Also ask what the source was set to before. Run `tools.gain_check` on both files. If neither is steady, an app that offers the "Voice recognition" source is an option, but no free WAV app with it has been confirmed. If any setting changes, all three phones need a new session with new sound files.
-2. **Set up the gel.** The agar can be bought now. The steps are in [EQUIPMENT.md](docs/stage1/EQUIPMENT.md). First decide the phone layout for the tub, because the drawn one is older than the 5 cm layout used in the pilot. Then compare the sound with and without the gel to find leaks.
+2. **Set up the gel.** The agar can be bought now. It is the only thing to buy. Follow [GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md), which has a drawing to scale. It is a plan and nothing has been built. Then compare the sound with and without the gel, to find leaks and to see whether it is still loud enough.
 3. **Make the main recordings through the gel: 12 playbacks and 36 files.** They use generated sounds. Every phone takes a turn in every place. The software still expects phone A to stay fixed, so it needs a small change first.
 4. **Add the stethoscope,** once one is borrowed. The software already has a plan with 16 playbacks and 48 files.
 5. **Real heart sounds,** only after the ethics answer. If that answer is no, the project could still be submitted as an engineering study with generated sounds. Ask the guide early whether that is acceptable.
@@ -41,7 +41,7 @@ The gel and the stethoscope are both used, as in the approved proposal. The no-g
 **Ask the guide now, because the answers can take time:**
 
 - "Do we need ethics approval to replay a public heart-sound dataset, and who do we apply to?"
-- "Who should approve the gel materials and the hot liquid, and inspect the setup?" The project's own [assembly steps](docs/hardware/PHANTOM_ASSEMBLY.md) ask for staff approval before the gel is made.
+- Mention the hot gel as well. The project's older [assembly steps](docs/hardware/PHANTOM_ASSEMBLY.md) ask for staff approval of it, and it is not known whether the guide's "okay with everything" covers that.
 
 The [pilot report](docs/stage1/StethoShift_Stage1_pilot_report.pdf) can be shown at the same time.
 
@@ -100,13 +100,13 @@ Claude drafted this answer for Rohith to send. **It is not known whether it was 
 
 **Have:** the three phones, three laptops, the Fingers F2.0 speaker, a ruler, books, sketch pens, a torch, cling film, rubber bands, soft foam board, a pan, a jug and USB cables. Three plastic tubs: two of 13.6 cm wide and 7.8 cm high, one of 12.4 cm wide and 12.3 cm high.
 
-**Not in hand or not confirmed:** agar (about 20 g of plain powder, buy next), clay or dough, packing tape, an old towel, a stethoscope and its tube.
+**Not in hand or not confirmed:** agar (about 20 g of plain powder, buy next), dough from flour and water, a stethoscope and its tube.
 
 **Not needed:** a bare speaker, amplifier, 5 V supply, phone stands, caliper, scale or thermometer.
 
 **Playback laptop:** the IdeaPad Slim 5i was recommended. Which laptop played the pilot is not known. The other two are an ASUS ROG Strix G15 (RTX 3050) and a Lenovo LOQ (RTX 4050). The planned models run without a graphics card.
 
-**The gel plan** is in [EQUIPMENT.md](docs/stage1/EQUIPMENT.md): cut one 13.6 cm tub to 35 mm, pour the gel 25 mm deep from 10 g of agar in 500 mL, leave it overnight, and hold the tub on blocks about 81 mm high. The largest risk is sound leaking round the tub, so record with and without it.
+**The gel plan** is in [GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md): cut one 13.6 cm tub to 35 mm, pour the gel 25 mm deep from 10 g of agar in 500 mL, leave it overnight, and rest the tub on book stacks about 81 mm high. The two risks are sound leaking round the tub, and the gel making the sound too quiet for the software.
 
 Older cost tables with an amplifier and power supply are out of date.
 
@@ -204,7 +204,8 @@ To push from the new PC, sign in to GitHub as the owner of the fork.
 | --- | --- |
 | Pilot results, settings and recordings | [docs/stage1/README.md](docs/stage1/README.md) |
 | How to record | [docs/stage1/GUIDE.md](docs/stage1/GUIDE.md) |
-| Parts, gel and main recording plan | [docs/stage1/EQUIPMENT.md](docs/stage1/EQUIPMENT.md) |
+| How to build the gel setup | [docs/stage2/GEL_ASSEMBLY.md](docs/stage2/GEL_ASSEMBLY.md) |
+| Parts and main recording plan | [docs/stage1/EQUIPMENT.md](docs/stage1/EQUIPMENT.md) |
 | Analysis of the whole project | [docs/stage1/PROJECT_ANALYSIS.md](docs/stage1/PROJECT_ANALYSIS.md) |
 | What was said and decided on 30 December | [docs/archive/CHAT_LOG_2026-12-30.md](docs/archive/CHAT_LOG_2026-12-30.md) |
 | History before 30 December | [docs/archive/HANDOFF_8C2.md](docs/archive/HANDOFF_8C2.md) |
@@ -221,5 +222,6 @@ The same five documents as in `docs/stage1` also exist as editable Claude Docs i
 | --- | --- | --- |
 | 30 December 2026 (Session 8D in the old numbering) | Stage 1 pilot recorded and reported. Recordings, sounds, session, report and history added here. Payload check changed. Gain check, restore and analysis tools added | 136 passed, 1 skipped. Style checks passed. Pilot numbers recomputed and identical |
 | 30 December 2026, evening | Next steps corrected. The gel and the stethoscope are both used, so the question about a no-gel main result was removed from the handover, guide, equipment sheet and pilot report | Links and private details checked. No code changed |
+| 30 December 2026, evening | Gel assembly plan and drawing added, with the layout redone for the 5 cm distance. Nothing has been built | Distances, clearances and balance calculated. Sound loss through the gel is an estimate |
 
 Add a row after every milestone.
